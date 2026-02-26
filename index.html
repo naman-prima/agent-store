@@ -1,0 +1,4037 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>OpenStore - Your AI Team</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-primary: #091018;
+            --bg-secondary: #101a26;
+            --bg-tertiary: #152132;
+            --bg-elevated: #1b2a3f;
+            --bg-hover: #22324a;
+
+            --text-primary: #f8fafc;
+            --text-secondary: #c2d0dd;
+            --text-muted: #7f92a6;
+
+            --accent: #2cb5a0;
+            --accent-hover: #36c7af;
+            --accent-subtle: rgba(44, 181, 160, 0.14);
+            --accent-border: rgba(44, 181, 160, 0.42);
+
+            --purple: #a855f7;
+            --purple-subtle: rgba(168, 85, 247, 0.12);
+
+            --blue: #3b82f6;
+            --blue-subtle: rgba(59, 130, 246, 0.12);
+
+            --orange: #f97316;
+            --orange-subtle: rgba(249, 115, 22, 0.12);
+
+            --yellow: #eab308;
+            --yellow-subtle: rgba(234, 179, 8, 0.12);
+
+            --red: #ef4444;
+            --red-subtle: rgba(239, 68, 68, 0.12);
+
+            --border: rgba(173, 196, 220, 0.14);
+            --border-strong: rgba(173, 196, 220, 0.28);
+
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+            --radius-full: 9999px;
+
+            --shadow-soft: 0 20px 45px rgba(3, 8, 17, 0.28);
+
+            --font: 'Manrope', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: var(--font);
+            background:
+                radial-gradient(1200px 650px at 95% -20%, rgba(87, 128, 178, 0.28), transparent 60%),
+                radial-gradient(900px 480px at -12% 24%, rgba(44, 181, 160, 0.18), transparent 58%),
+                var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+            line-height: 1.5;
+            font-size: 14px;
+            position: relative;
+        }
+
+        body::before {
+            content: '';
+            position: fixed;
+            inset: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(173, 196, 220, 0.04) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(173, 196, 220, 0.04) 1px, transparent 1px);
+            background-size: 44px 44px;
+            mask-image: radial-gradient(circle at center, #000 30%, transparent 100%);
+            opacity: 0.45;
+        }
+
+        /* Layout */
+        .app {
+            display: flex;
+            min-height: 100vh;
+            height: 100vh;
+            position: relative;
+            z-index: 1;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 256px;
+            background: linear-gradient(180deg, rgba(16, 26, 38, 0.96), rgba(10, 18, 28, 0.92));
+            border-right: 1px solid var(--border);
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            height: 100vh;
+            z-index: 100;
+            backdrop-filter: blur(14px);
+        }
+
+        .sidebar-header {
+            padding: 18px 18px 14px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .logo-mark {
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--accent), #1f9e8d);
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 700;
+            font-size: 13px;
+            color: white;
+        }
+
+        .logo-text {
+            font-weight: 600;
+            font-size: 15px;
+            letter-spacing: -0.2px;
+        }
+
+        .sidebar-nav {
+            padding: 8px;
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .nav-group { margin-bottom: 16px; }
+
+        .nav-group-title {
+            font-size: 11px;
+            font-weight: 500;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+            padding: 8px 12px 6px;
+        }
+
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 9px 12px;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            margin-bottom: 1px;
+        }
+
+        .nav-item:hover {
+            background: var(--bg-hover);
+            border-color: var(--border);
+            color: var(--text-primary);
+        }
+
+        .nav-item.active {
+            background: var(--accent-subtle);
+            border-color: var(--accent-border);
+            color: var(--text-primary);
+        }
+
+        .nav-icon {
+            width: 16px;
+            height: 16px;
+            opacity: 0.6;
+        }
+
+        .nav-item.active .nav-icon,
+        .nav-item:hover .nav-icon { opacity: 1; }
+
+        .nav-badge {
+            margin-left: auto;
+            background: var(--yellow);
+            color: var(--bg-primary);
+            font-size: 10px;
+            font-weight: 600;
+            padding: 2px 6px;
+            border-radius: var(--radius-full);
+            min-width: 18px;
+            text-align: center;
+        }
+
+        /* Agent list in sidebar */
+        .agent-list-item {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 6px 12px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+            transition: all 0.15s ease;
+            margin-bottom: 1px;
+        }
+
+        .agent-list-item:hover { background: var(--bg-hover); }
+
+        .agent-list-avatar {
+            width: 24px;
+            height: 24px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .agent-list-name {
+            font-size: 13px;
+            color: var(--text-secondary);
+            flex: 1;
+        }
+
+        .agent-list-item:hover .agent-list-name { color: var(--text-primary); }
+
+        .agent-list-status {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .sidebar-footer {
+            padding: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .user-profile {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding: 8px;
+            border-radius: var(--radius-md);
+            cursor: pointer;
+        }
+
+        .user-profile:hover { background: var(--bg-hover); }
+
+        .user-avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-full);
+            background: var(--bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .user-name {
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        /* Main Content */
+        .main {
+            flex: 1;
+            margin-left: 256px;
+            display: flex;
+            flex-direction: column;
+            min-height: 100vh;
+            height: 100vh;
+        }
+
+        /* Page Container */
+        .page {
+            display: none;
+            flex: 1;
+            flex-direction: column;
+            min-height: 0;
+        }
+
+        .page.active {
+            display: flex;
+        }
+
+        /* Page Header */
+        .page-header {
+            padding: 18px 28px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            background: rgba(16, 26, 38, 0.72);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 20;
+        }
+
+        .page-header-left {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+        }
+
+        .page-back {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-secondary);
+            transition: all 0.15s ease;
+        }
+
+        .page-back:hover {
+            background: var(--bg-hover);
+            color: var(--text-primary);
+        }
+
+        .page-title {
+            font-size: 18px;
+            font-weight: 600;
+            letter-spacing: -0.3px;
+        }
+
+        .page-subtitle {
+            font-size: 13px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 8px 14px;
+            border-radius: var(--radius-md);
+            font-size: 13px;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            border: 1px solid transparent;
+            font-family: var(--font);
+        }
+
+        .btn-primary {
+            background: var(--accent);
+            color: white;
+            box-shadow: 0 8px 20px rgba(44, 181, 160, 0.22);
+        }
+
+        .btn-primary:hover { background: var(--accent-hover); }
+
+        .btn-secondary {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+            border: 1px solid var(--border);
+        }
+
+        .btn-secondary:hover {
+            background: var(--bg-hover);
+            border-color: var(--border-strong);
+        }
+
+        .btn-ghost {
+            background: transparent;
+            color: var(--text-secondary);
+        }
+
+        .btn-ghost:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .btn-icon {
+            width: 32px;
+            height: 32px;
+            padding: 0;
+            justify-content: center;
+        }
+
+        /* Page Content */
+        .page-content {
+            flex: 1;
+            padding: 24px 32px;
+            overflow-y: auto;
+        }
+
+        .page-content.centered {
+            max-width: 900px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        .page-content.narrow {
+            max-width: 640px;
+            margin: 0 auto;
+            width: 100%;
+        }
+
+        /* Cards */
+        .card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 16px 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .card-title {
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        .card-body { padding: 20px; }
+
+        /* Grid Layouts */
+        .grid-2 {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .grid-3 {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 16px;
+        }
+
+        /* ==================== CONVERSATION PAGE ==================== */
+        .conversation-layout {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+            padding: 24px 28px 18px;
+        }
+
+        .conversation-main {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            max-width: 980px;
+            margin: 0 auto;
+            width: 100%;
+            min-height: 0;
+        }
+
+        .conversation-toolbar {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+            padding: 12px 14px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: rgba(16, 26, 38, 0.8);
+            box-shadow: var(--shadow-soft);
+        }
+
+        .conversation-channel {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 11px;
+            letter-spacing: 0.4px;
+            text-transform: uppercase;
+            color: var(--text-muted);
+        }
+
+        .conversation-channel-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: var(--accent);
+            box-shadow: 0 0 0 4px var(--accent-subtle);
+        }
+
+        .conversation-toolbar-title {
+            font-size: 16px;
+            font-weight: 600;
+            letter-spacing: -0.2px;
+            margin-top: 4px;
+        }
+
+        .conversation-toolbar-meta {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .conversation-pill {
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border);
+            background: var(--bg-tertiary);
+            color: var(--text-secondary);
+            font-size: 12px;
+            font-weight: 500;
+            white-space: nowrap;
+        }
+
+        .conversation-pill.critical {
+            background: var(--yellow-subtle);
+            border-color: rgba(234, 179, 8, 0.4);
+            color: #f8d56a;
+        }
+
+        .messages-container {
+            flex: 1;
+            overflow-y: auto;
+            padding: 24px clamp(16px, 3vw, 30px);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            background: rgba(16, 26, 38, 0.8);
+            box-shadow: var(--shadow-soft);
+            min-height: 0;
+        }
+
+        .messages-container::-webkit-scrollbar {
+            width: 8px;
+        }
+
+        .messages-container::-webkit-scrollbar-thumb {
+            background: rgba(173, 196, 220, 0.26);
+            border-radius: var(--radius-full);
+        }
+
+        .message {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 28px;
+            animation: fadeIn 0.2s ease;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(8px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        .message-avatar {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .message-content {
+            flex: 1;
+            min-width: 0;
+            padding-top: 2px;
+        }
+
+        .message-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 4px;
+        }
+
+        .message-sender {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .message-time {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .message-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 4px;
+            padding: 2px 8px;
+            background: var(--yellow-subtle);
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--yellow);
+        }
+
+        .message-badge-dot {
+            width: 5px;
+            height: 5px;
+            background: var(--yellow);
+            border-radius: 50%;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.4; }
+        }
+
+        .message-body {
+            font-size: 14px;
+            color: #cfdae4;
+            line-height: 1.6;
+        }
+
+        .message-body p { margin-bottom: 8px; }
+        .message-body p:last-child { margin-bottom: 0; }
+        .message-body strong { color: var(--text-primary); font-weight: 500; }
+
+        .message-card {
+            background: rgba(21, 33, 50, 0.86);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            margin-top: 12px;
+            overflow: hidden;
+        }
+
+        .message-card-header {
+            padding: 12px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+            font-weight: 600;
+            color: var(--text-primary);
+            background: var(--bg-elevated);
+        }
+
+        .message-card-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 14px;
+            border-bottom: 1px solid var(--border);
+            font-size: 13px;
+        }
+
+        .message-card-row:last-child { border-bottom: none; }
+        .message-card-label { color: var(--text-muted); }
+        .message-card-value { color: var(--text-primary); font-weight: 500; }
+
+        .message-hint {
+            margin-top: 12px;
+            padding: 10px 12px;
+            background: var(--yellow-subtle);
+            border-radius: var(--radius-md);
+            border-left: 3px solid var(--yellow);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .message-actions {
+            display: flex;
+            gap: 8px;
+            margin-top: 12px;
+            flex-wrap: wrap;
+        }
+
+        /* Chat Input */
+        .chat-input-area {
+            padding: 0 4px 4px;
+            background: linear-gradient(to top, rgba(9, 16, 24, 0.95), rgba(9, 16, 24, 0.4) 65%, transparent);
+            position: sticky;
+            bottom: 0;
+            z-index: 5;
+        }
+
+        .chat-input-wrapper {
+            background: rgba(16, 26, 38, 0.82);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: flex-end;
+            transition: all 0.15s ease;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .chat-input-wrapper:focus-within {
+            border-color: var(--accent-border);
+            box-shadow: 0 0 0 3px var(--accent-subtle);
+        }
+
+        .chat-input {
+            flex: 1;
+            background: transparent;
+            border: none;
+            padding: 14px 16px;
+            font-size: 14px;
+            color: var(--text-primary);
+            font-family: var(--font);
+            resize: none;
+            min-height: 48px;
+            max-height: 200px;
+            line-height: 1.5;
+        }
+
+        .chat-input:focus { outline: none; }
+        .chat-input::placeholder { color: var(--text-muted); }
+
+        .chat-send {
+            width: 40px;
+            height: 40px;
+            margin: 4px;
+            border-radius: var(--radius-md);
+            background: linear-gradient(135deg, var(--accent), #209789);
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.15s ease;
+        }
+
+        .chat-send:hover {
+            filter: brightness(1.07);
+            transform: translateY(-1px);
+        }
+        .chat-send svg { width: 16px; height: 16px; fill: white; }
+
+        .mention {
+            color: var(--accent);
+            font-weight: 500;
+            cursor: pointer;
+        }
+
+        .mention:hover { text-decoration: underline; }
+
+        /* ==================== AGENTS PAGE ==================== */
+        .agents-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 16px;
+        }
+
+        .agent-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .agent-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .agent-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .agent-card-avatar {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+        }
+
+        .agent-card-info { flex: 1; }
+
+        .agent-card-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .agent-card-handle {
+            font-size: 13px;
+            color: var(--accent);
+        }
+
+        .agent-card-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+            color: var(--accent);
+        }
+
+        .agent-card-status-dot {
+            width: 6px;
+            height: 6px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        .agent-card-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 16px;
+        }
+
+        .agent-card-stats {
+            display: flex;
+            gap: 16px;
+            padding-top: 12px;
+            border-top: 1px solid var(--border);
+        }
+
+        .agent-card-stat {
+            font-size: 12px;
+        }
+
+        .agent-card-stat-value {
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .agent-card-stat-label {
+            color: var(--text-muted);
+        }
+
+        /* New Agent Card */
+        .new-agent-card {
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            border-radius: var(--radius-lg);
+            padding: 40px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.15s ease;
+            text-align: center;
+        }
+
+        .new-agent-card:hover {
+            border-color: var(--accent);
+            background: var(--accent-subtle);
+        }
+
+        .new-agent-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-lg);
+            background: var(--bg-elevated);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+            transition: all 0.15s ease;
+        }
+
+        .new-agent-card:hover .new-agent-card-icon {
+            background: var(--accent);
+            color: white;
+        }
+
+        .new-agent-card-text {
+            font-size: 14px;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .new-agent-card:hover .new-agent-card-text {
+            color: var(--text-primary);
+        }
+
+        /* ==================== NEW AGENT PAGE ==================== */
+        .template-section {
+            margin-bottom: 32px;
+        }
+
+        .template-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+        }
+
+        .template-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 12px;
+        }
+
+        .template-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 16px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .template-card:hover {
+            border-color: var(--accent);
+            background: var(--accent-subtle);
+        }
+
+        .template-card.selected {
+            border-color: var(--accent);
+            background: var(--accent-subtle);
+        }
+
+        .template-card-icon {
+            width: 40px;
+            height: 40px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            margin-bottom: 12px;
+        }
+
+        .template-card-name {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .template-card-description {
+            font-size: 12px;
+            color: var(--text-secondary);
+            line-height: 1.4;
+        }
+
+        .scratch-card {
+            background: var(--bg-tertiary);
+            border: 2px dashed var(--border);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            min-height: 140px;
+        }
+
+        .scratch-card:hover {
+            border-color: var(--border-strong);
+            background: var(--bg-hover);
+        }
+
+        .scratch-card-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+            color: var(--text-muted);
+        }
+
+        /* Conversational Scratch Builder */
+        .scratch-builder {
+            background: linear-gradient(180deg, rgba(16, 26, 38, 0.94), rgba(10, 18, 28, 0.9));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            overflow: hidden;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .scratch-builder-header {
+            padding: 16px 18px;
+            border-bottom: 1px solid var(--border);
+            background: rgba(21, 33, 50, 0.72);
+            backdrop-filter: blur(8px);
+        }
+
+        .scratch-builder-headline {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .scratch-builder-title {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .scratch-builder-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .scratch-progress {
+            height: 6px;
+            border-radius: var(--radius-full);
+            background: rgba(173, 196, 220, 0.14);
+            overflow: hidden;
+        }
+
+        .scratch-progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, var(--accent), #49d6c0);
+            border-radius: var(--radius-full);
+            transition: width 0.25s ease;
+        }
+
+        .scratch-layout {
+            display: grid;
+            grid-template-columns: minmax(0, 1.6fr) minmax(250px, 0.9fr);
+            gap: 14px;
+            padding: 14px;
+        }
+
+        .scratch-main {
+            min-width: 0;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: rgba(16, 26, 38, 0.68);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .scratch-chat-log {
+            padding: 16px;
+            max-height: 440px;
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .scratch-message {
+            max-width: 94%;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 13px;
+            line-height: 1.5;
+            white-space: normal;
+        }
+
+        .scratch-message.assistant {
+            align-self: flex-start;
+            background: rgba(21, 33, 50, 0.9);
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .scratch-message.user {
+            align-self: flex-end;
+            background: rgba(44, 181, 160, 0.14);
+            border: 1px solid var(--accent-border);
+            color: var(--text-primary);
+        }
+
+        .scratch-sources {
+            margin-top: 8px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 12px;
+            background: rgba(16, 26, 38, 0.74);
+        }
+
+        .scratch-sources-title {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-bottom: 10px;
+        }
+
+        .scratch-source-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            gap: 8px;
+        }
+
+        .scratch-source-chip {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 9px 10px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border);
+            background: rgba(21, 33, 50, 0.72);
+            cursor: pointer;
+            font-size: 12px;
+            color: var(--text-secondary);
+            transition: all 0.15s ease;
+        }
+
+        .scratch-source-chip:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-1px);
+            color: var(--text-primary);
+        }
+
+        .scratch-source-chip.selected {
+            border-color: var(--accent-border);
+            background: var(--accent-subtle);
+            color: var(--text-primary);
+        }
+
+        .scratch-summary {
+            margin-top: 8px;
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            background: rgba(21, 33, 50, 0.72);
+        }
+
+        .scratch-summary-row {
+            display: flex;
+            justify-content: space-between;
+            gap: 16px;
+            padding: 10px 12px;
+            border-bottom: 1px solid var(--border);
+            font-size: 12px;
+        }
+
+        .scratch-summary-row:last-child { border-bottom: none; }
+        .scratch-summary-key { color: var(--text-muted); }
+        .scratch-summary-value {
+            color: var(--text-primary);
+            text-align: right;
+            max-width: 72%;
+        }
+
+        .scratch-quick {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+            margin: 0 16px 10px;
+        }
+
+        .scratch-quick button {
+            border: 1px solid var(--border);
+            background: rgba(21, 33, 50, 0.72);
+            color: var(--text-secondary);
+            font-size: 12px;
+            border-radius: var(--radius-full);
+            padding: 5px 11px;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .scratch-quick button:hover {
+            border-color: var(--accent-border);
+            color: var(--text-primary);
+            background: var(--accent-subtle);
+        }
+
+        .scratch-composer,
+        .scratch-actions {
+            padding: 12px 16px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            gap: 8px;
+            align-items: center;
+            background: rgba(16, 26, 38, 0.74);
+        }
+
+        .scratch-composer-input {
+            flex: 1;
+            height: 42px;
+            background: rgba(21, 33, 50, 0.82);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 0 12px;
+            color: var(--text-primary);
+            font-size: 13px;
+            font-family: var(--font);
+        }
+
+        .scratch-composer-input:focus {
+            outline: none;
+            border-color: var(--accent-border);
+            box-shadow: 0 0 0 3px var(--accent-subtle);
+        }
+
+        .scratch-composer-input::placeholder { color: var(--text-muted); }
+
+        .scratch-preview {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background: rgba(16, 26, 38, 0.68);
+            padding: 14px;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .scratch-preview-title {
+            font-size: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            color: var(--text-muted);
+        }
+
+        .scratch-preview-name {
+            font-size: 15px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+        }
+
+        .scratch-preview-section {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            background: rgba(21, 33, 50, 0.68);
+            padding: 10px 12px;
+        }
+
+        .scratch-preview-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+        }
+
+        .scratch-preview-value {
+            font-size: 12px;
+            color: var(--text-primary);
+            line-height: 1.45;
+        }
+
+        .scratch-preview-sources {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+            margin-top: 6px;
+        }
+
+        .scratch-preview-sources span {
+            padding: 3px 8px;
+            border-radius: var(--radius-full);
+            font-size: 11px;
+            border: 1px solid var(--border);
+            color: var(--text-secondary);
+            background: rgba(16, 26, 38, 0.7);
+        }
+
+        /* Form */
+        .form-section {
+            margin-bottom: 24px;
+        }
+
+        .form-label {
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-primary);
+            margin-bottom: 8px;
+            display: block;
+        }
+
+        .form-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 6px;
+        }
+
+        .form-input {
+            width: 100%;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            font-size: 14px;
+            color: var(--text-primary);
+            font-family: var(--font);
+            transition: all 0.15s ease;
+        }
+
+        .form-input:focus {
+            outline: none;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px var(--accent-subtle);
+        }
+
+        .form-input::placeholder { color: var(--text-muted); }
+
+        .form-textarea {
+            min-height: 100px;
+            resize: vertical;
+            line-height: 1.5;
+        }
+
+        /* Divider */
+        .divider {
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            margin: 24px 0;
+        }
+
+        .divider-line {
+            flex: 1;
+            height: 1px;
+            background: var(--border);
+        }
+
+        .divider-text {
+            font-size: 12px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* ==================== MARKETPLACE PAGE ==================== */
+        .marketplace-header {
+            margin-bottom: 24px;
+        }
+
+        .marketplace-search {
+            display: flex;
+            gap: 12px;
+            margin-bottom: 16px;
+        }
+
+        .search-input {
+            flex: 1;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 14px 10px 36px;
+            font-size: 14px;
+            color: var(--text-primary);
+            background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%2371717a' stroke-width='2'%3E%3Ccircle cx='11' cy='11' r='8'/%3E%3Cpath d='m21 21-4.35-4.35'/%3E%3C/svg%3E");
+            background-repeat: no-repeat;
+            background-position: 12px center;
+        }
+
+        .search-input:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+
+        .filter-tabs {
+            display: flex;
+            gap: 8px;
+        }
+
+        .filter-tab {
+            padding: 6px 12px;
+            border-radius: var(--radius-full);
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: transparent;
+            border: 1px solid var(--border);
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .filter-tab:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .filter-tab.active {
+            background: var(--text-primary);
+            color: var(--bg-primary);
+            border-color: var(--text-primary);
+        }
+
+        .marketplace-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 16px;
+        }
+
+        .marketplace-card {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            cursor: pointer;
+            transition: all 0.15s ease;
+        }
+
+        .marketplace-card:hover {
+            border-color: var(--border-strong);
+            transform: translateY(-2px);
+        }
+
+        .marketplace-card-body {
+            padding: 20px;
+        }
+
+        .marketplace-card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            margin-bottom: 12px;
+        }
+
+        .marketplace-card-icon {
+            width: 48px;
+            height: 48px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+        }
+
+        .marketplace-card-name {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 2px;
+        }
+
+        .marketplace-card-publisher {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .marketplace-card-description {
+            font-size: 13px;
+            color: var(--text-secondary);
+            line-height: 1.5;
+            margin-bottom: 12px;
+        }
+
+        .marketplace-card-meta {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .marketplace-card-rating {
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+
+        .marketplace-card-rating .star { color: var(--yellow); }
+
+        /* ==================== MARKETPLACE DETAIL PAGE ==================== */
+        .detail-header {
+            display: flex;
+            gap: 24px;
+            margin-bottom: 32px;
+        }
+
+        .detail-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            flex-shrink: 0;
+        }
+
+        .detail-info { flex: 1; }
+
+        .detail-name {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .detail-publisher {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-bottom: 12px;
+        }
+
+        .detail-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: var(--text-secondary);
+        }
+
+        .detail-actions {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .detail-section {
+            margin-bottom: 32px;
+        }
+
+        .detail-section-title {
+            font-size: 14px;
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .detail-description {
+            font-size: 14px;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        .capability-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .capability-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-md);
+        }
+
+        .capability-icon {
+            width: 20px;
+            height: 20px;
+            border-radius: var(--radius-sm);
+            background: var(--accent-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .capability-text {
+            font-size: 13px;
+            color: var(--text-primary);
+        }
+
+        .tag-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .tag {
+            padding: 4px 10px;
+            background: var(--bg-tertiary);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        /* ==================== CONNECTIONS PAGE ==================== */
+        .connections-section {
+            margin-bottom: 32px;
+        }
+
+        .connections-section-title {
+            font-size: 13px;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .connections-section-count {
+            font-size: 11px;
+            font-weight: 500;
+            color: var(--text-muted);
+            background: var(--bg-tertiary);
+            padding: 2px 8px;
+            border-radius: var(--radius-full);
+        }
+
+        .connection-card {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            padding: 16px;
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            margin-bottom: 8px;
+            transition: all 0.15s ease;
+        }
+
+        .connection-card:hover {
+            border-color: var(--border-strong);
+        }
+
+        .connection-icon {
+            width: 44px;
+            height: 44px;
+            border-radius: var(--radius-md);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 22px;
+            flex-shrink: 0;
+        }
+
+        .connection-info { flex: 1; }
+
+        .connection-name {
+            font-size: 14px;
+            font-weight: 500;
+            margin-bottom: 2px;
+        }
+
+        .connection-description {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .connection-status {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            font-size: 12px;
+        }
+
+        .connection-status.connected {
+            color: var(--accent);
+        }
+
+        .connection-status.available {
+            color: var(--text-muted);
+        }
+
+        .connection-status-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+        }
+
+        .connection-status.connected .connection-status-dot {
+            background: var(--accent);
+        }
+
+        .connection-action {
+            margin-left: 12px;
+        }
+
+        .connections-mcp-cta {
+            border: 1px dashed var(--accent-border);
+            background: linear-gradient(135deg, rgba(44, 181, 160, 0.1), rgba(73, 111, 168, 0.08));
+        }
+
+        .connections-mcp-cta .connection-name {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .connection-code {
+            font-size: 11px;
+            padding: 2px 6px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border);
+            color: var(--text-muted);
+            background: rgba(21, 33, 50, 0.64);
+        }
+
+        /* ==================== AGENT DETAIL/EDIT PAGE ==================== */
+        .agent-detail-header {
+            display: flex;
+            gap: 20px;
+            margin-bottom: 24px;
+            padding-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .agent-detail-avatar {
+            width: 64px;
+            height: 64px;
+            border-radius: var(--radius-lg);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+        }
+
+        .agent-detail-info { flex: 1; }
+
+        .agent-detail-name {
+            font-size: 20px;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .agent-detail-handle {
+            font-size: 14px;
+            color: var(--accent);
+            margin-bottom: 8px;
+        }
+
+        .agent-detail-status {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            background: var(--accent-subtle);
+            border-radius: var(--radius-full);
+            font-size: 12px;
+            color: var(--accent);
+        }
+
+        .tabs {
+            display: flex;
+            gap: 4px;
+            margin-bottom: 24px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .tab {
+            padding: 10px 16px;
+            font-size: 13px;
+            font-weight: 500;
+            color: var(--text-secondary);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            position: relative;
+            transition: all 0.15s ease;
+        }
+
+        .tab:hover { color: var(--text-primary); }
+
+        .tab.active {
+            color: var(--text-primary);
+        }
+
+        .tab.active::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 2px;
+            background: var(--accent);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        /* Autonomy Control */
+        .autonomy-control {
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+        }
+
+        .autonomy-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 16px;
+        }
+
+        .autonomy-label {
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .autonomy-value {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--accent);
+        }
+
+        .autonomy-slider {
+            width: 100%;
+            height: 6px;
+            -webkit-appearance: none;
+            background: var(--bg-elevated);
+            border-radius: var(--radius-full);
+            outline: none;
+        }
+
+        .autonomy-slider::-webkit-slider-thumb {
+            -webkit-appearance: none;
+            width: 18px;
+            height: 18px;
+            background: var(--accent);
+            border-radius: 50%;
+            cursor: pointer;
+            border: 3px solid var(--bg-secondary);
+        }
+
+        .autonomy-hint {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 12px;
+        }
+
+        /* Data source list */
+        .data-source-list {
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+        }
+
+        .data-source-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px;
+            background: var(--bg-tertiary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+        }
+
+        .data-source-icon {
+            width: 32px;
+            height: 32px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+            background: var(--bg-elevated);
+        }
+
+        .data-source-name {
+            font-size: 13px;
+            font-weight: 500;
+        }
+
+        .data-source-source {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .data-source-status {
+            margin-left: auto;
+            width: 8px;
+            height: 8px;
+            background: var(--accent);
+            border-radius: 50%;
+        }
+
+        /* Activity list */
+        .activity-list {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .activity-item {
+            display: flex;
+            gap: 12px;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .activity-item:last-child { border-bottom: none; }
+
+        .activity-icon {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-sm);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 14px;
+            flex-shrink: 0;
+        }
+
+        .activity-text {
+            font-size: 13px;
+            color: var(--text-primary);
+            margin-bottom: 2px;
+        }
+
+        .activity-meta {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        /* Logic Graph */
+        .logic-graph-card {
+            background: linear-gradient(180deg, rgba(16, 26, 38, 0.96), rgba(10, 18, 28, 0.92));
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            padding: 16px;
+            box-shadow: var(--shadow-soft);
+        }
+
+        .logic-graph-header {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+            margin-bottom: 14px;
+        }
+
+        .logic-graph-title {
+            font-size: 16px;
+            font-weight: 700;
+            letter-spacing: -0.2px;
+            margin-bottom: 4px;
+        }
+
+        .logic-graph-subtitle {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .logic-status-pill {
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            border: 1px solid rgba(44, 181, 160, 0.5);
+            background: rgba(44, 181, 160, 0.12);
+            color: #74e0d1;
+            font-size: 11px;
+            white-space: nowrap;
+        }
+
+        .logic-chip-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 14px;
+        }
+
+        .logic-chip {
+            padding: 4px 10px;
+            border-radius: var(--radius-full);
+            border: 1px solid var(--border);
+            background: rgba(21, 33, 50, 0.72);
+            font-size: 12px;
+            color: var(--text-secondary);
+        }
+
+        .logic-canvas {
+            border: 1px solid var(--border);
+            border-radius: var(--radius-lg);
+            background:
+                linear-gradient(rgba(173, 196, 220, 0.05) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(173, 196, 220, 0.05) 1px, transparent 1px),
+                rgba(11, 19, 29, 0.86);
+            background-size: 28px 28px;
+            padding: 14px;
+        }
+
+        .logic-flow {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .logic-node {
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(21, 33, 50, 0.86);
+            padding: 12px;
+        }
+
+        .logic-node-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            color: var(--text-muted);
+            margin-bottom: 5px;
+        }
+
+        .logic-node-text {
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.5;
+        }
+
+        .logic-connector {
+            width: 2px;
+            height: 18px;
+            background: linear-gradient(to bottom, rgba(44, 181, 160, 0.45), rgba(44, 181, 160, 0.12));
+            margin: 0 auto;
+            border-radius: var(--radius-full);
+        }
+
+        .logic-branch-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px;
+        }
+
+        .logic-branch {
+            border-radius: 12px;
+            border: 1px solid var(--border);
+            background: rgba(21, 33, 50, 0.86);
+            padding: 12px;
+        }
+
+        .logic-branch.good {
+            border-color: rgba(44, 181, 160, 0.45);
+            background: rgba(44, 181, 160, 0.12);
+        }
+
+        .logic-branch.warn {
+            border-color: rgba(234, 179, 8, 0.42);
+            background: rgba(234, 179, 8, 0.12);
+        }
+
+        .logic-branch-title {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.4px;
+            margin-bottom: 5px;
+            color: var(--text-muted);
+        }
+
+        .logic-branch-text {
+            font-size: 13px;
+            color: var(--text-primary);
+            line-height: 1.45;
+        }
+
+        .logic-footer {
+            margin-top: 12px;
+            display: grid;
+            grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+            gap: 10px;
+        }
+
+        .logic-metric,
+        .logic-recent {
+            font-size: 12px;
+            color: var(--text-secondary);
+            background: rgba(21, 33, 50, 0.72);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-md);
+            padding: 10px 12px;
+            line-height: 1.45;
+        }
+
+        .logic-metric strong {
+            color: var(--text-primary);
+            font-weight: 600;
+        }
+
+        /* Processing State */
+        .processing-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .processing-spinner {
+            width: 40px;
+            height: 40px;
+            border: 3px solid var(--bg-elevated);
+            border-top-color: var(--accent);
+            border-radius: 50%;
+            animation: spin 0.8s linear infinite;
+            margin-bottom: 16px;
+        }
+
+        @keyframes spin { to { transform: rotate(360deg); } }
+
+        .processing-text {
+            font-size: 15px;
+            color: var(--text-primary);
+            margin-bottom: 4px;
+        }
+
+        .processing-subtext {
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        /* Success State */
+        .success-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .success-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: var(--accent-subtle);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: var(--accent);
+            margin-bottom: 16px;
+        }
+
+        .success-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .success-subtitle {
+            font-size: 14px;
+            color: var(--text-secondary);
+            max-width: 300px;
+        }
+
+        /* Empty State */
+        .empty-state {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 60px 20px;
+            text-align: center;
+        }
+
+        .empty-icon {
+            font-size: 48px;
+            margin-bottom: 16px;
+            opacity: 0.3;
+        }
+
+        .empty-text {
+            font-size: 14px;
+            color: var(--text-secondary);
+            margin-bottom: 16px;
+        }
+
+        /* Modal */
+        .modal-overlay {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.6);
+            z-index: 300;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 24px;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.2s ease;
+        }
+
+        .modal-overlay.open {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .modal {
+            background: var(--bg-secondary);
+            border: 1px solid var(--border);
+            border-radius: var(--radius-xl);
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            transform: scale(0.95);
+            transition: transform 0.2s ease;
+        }
+
+        .modal-overlay.open .modal { transform: scale(1); }
+
+        .modal-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .modal-title {
+            font-size: 16px;
+            font-weight: 600;
+        }
+
+        .modal-close {
+            width: 28px;
+            height: 28px;
+            border-radius: var(--radius-sm);
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-muted);
+            transition: all 0.15s ease;
+        }
+
+        .modal-close:hover {
+            background: var(--bg-tertiary);
+            color: var(--text-primary);
+        }
+
+        .modal-body {
+            padding: 20px;
+            overflow-y: auto;
+        }
+
+        .modal-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            justify-content: flex-end;
+            gap: 8px;
+        }
+
+        .mobile-nav {
+            display: none;
+        }
+
+        .mobile-nav-item {
+            border: 1px solid transparent;
+            background: transparent;
+            color: var(--text-muted);
+            border-radius: var(--radius-md);
+            padding: 8px 4px;
+            font-size: 11px;
+            font-weight: 500;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 5px;
+            cursor: pointer;
+        }
+
+        .mobile-nav-item svg {
+            width: 16px;
+            height: 16px;
+            stroke: currentColor;
+            fill: none;
+            stroke-width: 2;
+        }
+
+        .mobile-nav-item.active {
+            color: var(--text-primary);
+            border-color: var(--accent-border);
+            background: var(--accent-subtle);
+        }
+
+        .mobile-nav-topline {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .mobile-nav-badge {
+            background: var(--yellow);
+            color: #1a1300;
+            font-size: 10px;
+            padding: 1px 6px;
+            border-radius: var(--radius-full);
+            line-height: 1.4;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .sidebar { display: none; }
+            .main {
+                margin-left: 0;
+                padding-bottom: 80px;
+            }
+            .page-header {
+                padding: 14px 16px;
+            }
+            .page-content { padding: 16px; }
+            .grid-2, .grid-3 { grid-template-columns: 1fr; }
+            .logic-branch-grid { grid-template-columns: 1fr; }
+            .scratch-source-grid { grid-template-columns: 1fr; }
+            .conversation-layout {
+                padding: 12px 10px 10px;
+            }
+            .conversation-toolbar {
+                align-items: flex-start;
+                flex-direction: column;
+            }
+            .messages-container {
+                border-radius: var(--radius-lg);
+                padding: 16px 14px;
+            }
+            .chat-input-area {
+                padding: 0 0 2px;
+            }
+            .chat-input {
+                padding: 12px;
+            }
+            .scratch-actions,
+            .scratch-composer {
+                flex-direction: column;
+                align-items: stretch;
+            }
+            .scratch-layout {
+                grid-template-columns: 1fr;
+            }
+            .logic-footer {
+                grid-template-columns: 1fr;
+            }
+
+            .mobile-nav {
+                display: grid;
+                grid-template-columns: repeat(4, minmax(0, 1fr));
+                gap: 6px;
+                position: fixed;
+                left: 0;
+                right: 0;
+                bottom: 0;
+                z-index: 260;
+                border-top: 1px solid var(--border);
+                background: rgba(9, 16, 24, 0.95);
+                backdrop-filter: blur(12px);
+                padding: 8px 10px calc(8px + env(safe-area-inset-bottom));
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="app">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <div class="logo-mark">O</div>
+                    <span class="logo-text">OpenStore</span>
+                </div>
+            </div>
+
+            <nav class="sidebar-nav">
+                <div class="nav-group">
+                    <div class="nav-item active" data-page="conversations" onclick="showPage('conversations')">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>
+                        </svg>
+                        Conversations
+                        <span class="nav-badge" id="pending-badge">3</span>
+                    </div>
+                    <div class="nav-item" data-page="agents" onclick="showPage('agents')">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="12" cy="12" r="10"/>
+                            <path d="M8 14s1.5 2 4 2 4-2 4-2"/>
+                            <line x1="9" y1="9" x2="9.01" y2="9"/>
+                            <line x1="15" y1="9" x2="15.01" y2="9"/>
+                        </svg>
+                        Agents
+                    </div>
+                    <div class="nav-item" data-page="marketplace" onclick="showPage('marketplace')">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <circle cx="9" cy="21" r="1"/>
+                            <circle cx="20" cy="21" r="1"/>
+                            <path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/>
+                        </svg>
+                        Marketplace
+                    </div>
+                    <div class="nav-item" data-page="connections" onclick="showPage('connections')">
+                        <svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/>
+                            <polyline points="15 3 21 3 21 9"/>
+                            <line x1="10" y1="14" x2="21" y2="3"/>
+                        </svg>
+                        Connections
+                    </div>
+                </div>
+
+                <div class="nav-group">
+                    <div class="nav-group-title">Your Agents</div>
+                    <div id="sidebar-agents">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </nav>
+
+            <div class="sidebar-footer">
+                <div class="user-profile">
+                    <div class="user-avatar">NS</div>
+                    <span class="user-name">Naman's Store</span>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main">
+            <!-- Conversations Page -->
+            <div id="page-conversations" class="page active">
+                <div class="conversation-layout">
+                    <div class="conversation-main">
+                        <div class="conversation-toolbar">
+                            <div>
+                                <div class="conversation-channel">
+                                    <span class="conversation-channel-dot"></span>
+                                    Live Workspace
+                                </div>
+                                <div class="conversation-toolbar-title">Team Inbox</div>
+                            </div>
+                            <div class="conversation-toolbar-meta">
+                                <span class="conversation-pill critical">
+                                    <span id="conversation-pending-count">3</span> pending approvals
+                                </span>
+                                <span class="conversation-pill">3 agents online</span>
+                            </div>
+                        </div>
+                        <div class="messages-container" id="messages-container">
+                            <!-- Messages populated by JS -->
+                        </div>
+                        <div class="chat-input-area">
+                            <div class="chat-input-wrapper">
+                                <textarea class="chat-input" id="chat-input" placeholder="Message your agents... Try @returns how many refunds today?" rows="1"></textarea>
+                                <button class="chat-send" onclick="sendMessage()">
+                                    <svg viewBox="0 0 24 24"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4 20-7z"/></svg>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Agents Page -->
+            <div id="page-agents" class="page">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <div>
+                            <div class="page-title">Agents</div>
+                            <div class="page-subtitle">Your AI team members</div>
+                        </div>
+                    </div>
+                    <button class="btn btn-primary" onclick="showPage('new-agent')">
+                        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                            <line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/>
+                        </svg>
+                        New Agent
+                    </button>
+                </div>
+                <div class="page-content">
+                    <div class="agents-grid" id="agents-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- New Agent Page -->
+            <div id="page-new-agent" class="page">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <button class="page-back" onclick="showPage('agents')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <div>
+                            <div class="page-title">Create New Agent</div>
+                            <div class="page-subtitle">Choose a template or start from scratch</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-content narrow" id="new-agent-content">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Agent Detail Page -->
+            <div id="page-agent-detail" class="page">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <button class="page-back" onclick="showPage('agents')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <div>
+                            <div class="page-title" id="agent-detail-title">Agent Settings</div>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 8px;">
+                        <button class="btn btn-secondary" onclick="pauseCurrentAgent()">Pause</button>
+                        <button class="btn btn-primary" onclick="saveCurrentAgent()">Save Changes</button>
+                    </div>
+                </div>
+                <div class="page-content narrow" id="agent-detail-content">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Marketplace Page -->
+            <div id="page-marketplace" class="page">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <div>
+                            <div class="page-title">Marketplace</div>
+                            <div class="page-subtitle">Pre-built agents to install</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-content">
+                    <div class="marketplace-header">
+                        <div class="marketplace-search">
+                            <input type="text" class="search-input" placeholder="Search agents...">
+                        </div>
+                        <div class="filter-tabs">
+                            <button class="filter-tab active">All</button>
+                            <button class="filter-tab">Support</button>
+                            <button class="filter-tab">Sales</button>
+                            <button class="filter-tab">Operations</button>
+                            <button class="filter-tab">Marketing</button>
+                        </div>
+                    </div>
+                    <div class="marketplace-grid" id="marketplace-grid">
+                        <!-- Populated by JS -->
+                    </div>
+                </div>
+            </div>
+
+            <!-- Marketplace Detail Page -->
+            <div id="page-marketplace-detail" class="page">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <button class="page-back" onclick="showPage('marketplace')">
+                            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                                <path d="M19 12H5M12 19l-7-7 7-7"/>
+                            </svg>
+                        </button>
+                        <div>
+                            <div class="page-title" id="marketplace-detail-title">Agent Details</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-content narrow" id="marketplace-detail-content">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+            <!-- Connections Page -->
+            <div id="page-connections" class="page">
+                <div class="page-header">
+                    <div class="page-header-left">
+                        <div>
+                            <div class="page-title">Connections</div>
+                            <div class="page-subtitle">Data sources and integrations</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="page-content narrow" id="connections-content">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+        </main>
+
+        <nav class="mobile-nav" aria-label="Primary">
+            <button class="mobile-nav-item active" data-page="conversations" onclick="showPage('conversations')">
+                <div class="mobile-nav-topline">
+                    <svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span class="mobile-nav-badge" id="mobile-pending-badge">3</span>
+                </div>
+                <span>Inbox</span>
+            </button>
+            <button class="mobile-nav-item" data-page="agents" onclick="showPage('agents')">
+                <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 14s1.5 2 4 2 4-2 4-2"/><line x1="9" y1="9" x2="9.01" y2="9"/><line x1="15" y1="9" x2="15.01" y2="9"/></svg>
+                <span>Agents</span>
+            </button>
+            <button class="mobile-nav-item" data-page="marketplace" onclick="showPage('marketplace')">
+                <svg viewBox="0 0 24 24"><circle cx="9" cy="21" r="1"/><circle cx="20" cy="21" r="1"/><path d="M1 1h4l2.68 13.39a2 2 0 0 0 2 1.61h9.72a2 2 0 0 0 2-1.61L23 6H6"/></svg>
+                <span>Market</span>
+            </button>
+            <button class="mobile-nav-item" data-page="connections" onclick="showPage('connections')">
+                <svg viewBox="0 0 24 24"><path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+                <span>Data</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Teaching Modal -->
+    <div class="modal-overlay" id="teach-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title">Teach @support</span>
+                <button class="modal-close" onclick="closeTeachModal()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body">
+                <p style="color: var(--text-secondary); margin-bottom: 16px; font-size: 13px;">
+                    Tell me how to handle bulk order discounts. I'll remember this for future requests.
+                </p>
+                <div class="form-section">
+                    <label class="form-label">Bulk Discount Rules</label>
+                    <textarea class="form-input form-textarea" id="teach-rules">For orders of 20+ units, offer 10% discount.
+For 50+ units, offer 15% discount.
+For 100+ units, offer 20% discount.
+Always ask me before offering more than 20% off.</textarea>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeTeachModal()">Cancel</button>
+                <button class="btn btn-primary" onclick="saveTeaching()">Save Rule</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Connect Modal -->
+    <div class="modal-overlay" id="connect-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <span class="modal-title" id="connect-modal-title">Connect Service</span>
+                <button class="modal-close" onclick="closeConnectModal()">
+                    <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+                        <line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/>
+                    </svg>
+                </button>
+            </div>
+            <div class="modal-body" id="connect-modal-body">
+                <!-- Populated by JS -->
+            </div>
+            <div class="modal-footer">
+                <button class="btn btn-secondary" onclick="closeConnectModal()">Cancel</button>
+                <button class="btn btn-primary" id="connect-modal-primary" onclick="connectService()">Connect</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // ==================== STATE ====================
+        const state = {
+            currentPage: 'conversations',
+            currentAgent: null,
+            currentMarketplaceItem: null,
+            newAgentStep: 'templates',
+            newAgentData: null,
+            scratchBuilder: null,
+            pendingConnection: null,
+            pendingConnectionMode: 'external',
+            agents: [
+                {
+                    id: 'returns',
+                    name: 'Returns Agent',
+                    handle: 'returns',
+                    icon: '🔄',
+                    color: 'var(--accent)',
+                    colorSubtle: 'var(--accent-subtle)',
+                    status: 'active',
+                    instructions: 'Handle all customer return requests. Auto-approve returns under ₹500 for loyal customers with 3+ orders. Escalate high-value or suspicious returns to me.',
+                    autonomyLimit: 500,
+                    actionsToday: 5,
+                    dataSources: ['Orders', 'Customers', 'Refunds', 'Notifications'],
+                    activity: [
+                        { text: 'Processed refund for Order #1234', meta: '₹450 • Auto-approved • 2 min ago' },
+                        { text: 'Escalated refund for Order #5678', meta: '₹2,450 • Needs approval • 4 min ago' }
+                    ]
+                },
+                {
+                    id: 'support',
+                    name: 'Support Agent',
+                    handle: 'support',
+                    icon: '💬',
+                    color: 'var(--purple)',
+                    colorSubtle: 'var(--purple-subtle)',
+                    status: 'active',
+                    instructions: 'Answer customer queries on WhatsApp. Provide order tracking info. Handle FAQs. Escalate complex issues.',
+                    autonomyLimit: 0,
+                    actionsToday: 23,
+                    dataSources: ['Orders', 'Customers', 'Notifications', 'Shiprocket'],
+                    activity: [
+                        { text: 'Answered "Where is my order?" query', meta: 'Customer: +91...4532 • 5 min ago' }
+                    ]
+                },
+                {
+                    id: 'inventory',
+                    name: 'Inventory Agent',
+                    handle: 'inventory',
+                    icon: '📦',
+                    color: 'var(--blue)',
+                    colorSubtle: 'var(--blue-subtle)',
+                    status: 'active',
+                    instructions: 'Monitor stock levels. Alert when products run low. Suggest reorder quantities.',
+                    autonomyLimit: 0,
+                    actionsToday: 2,
+                    dataSources: ['Inventory', 'Products', 'Analytics'],
+                    activity: [
+                        { text: 'Sent low stock alert for Blue Tee (M)', meta: 'Only 3 left • 12 min ago' }
+                    ]
+                }
+            ],
+            pendingApprovals: [
+                {
+                    id: 'refund-5678',
+                    agentId: 'returns',
+                    type: 'approval',
+                    title: 'Refund request for Order #5678',
+                    details: { 'Customer': 'Priya Sharma', 'Amount': '₹2,450', 'Item': 'Blue Kurta Set', 'History': '2 orders, 0 returns' },
+                    reason: 'Above your auto-approve limit of ₹500.',
+                    time: '2 min ago',
+                    actions: ['Approve', 'Reject']
+                },
+                {
+                    id: 'bulk-discount',
+                    agentId: 'support',
+                    type: 'guidance',
+                    title: 'Bulk order discount inquiry',
+                    details: { 'Customer': 'Rahul Enterprises', 'Quantity': '50 units' },
+                    reason: 'I don\'t have rules for bulk discounts yet.',
+                    time: '15 min ago',
+                    actions: ['Teach me', 'I\'ll handle']
+                },
+                {
+                    id: 'reorder',
+                    agentId: 'inventory',
+                    type: 'recommendation',
+                    title: 'Reorder Blue Tee (M)',
+                    details: { 'Stock': '3 units', 'Stockout': '~2 days', 'Suggested': '80 units' },
+                    reason: 'Based on sales velocity.',
+                    time: '28 min ago',
+                    actions: ['Create PO', 'Not now']
+                }
+            ],
+            marketplace: [
+                { id: 'returns-pro', name: 'Returns Pro', icon: '🔄', publisher: 'OpenStore', rating: 4.8, reviews: 120, colorSubtle: 'var(--accent-subtle)', category: 'Operations', description: 'Handle returns end-to-end with smart approval logic.', capabilities: ['Auto-approve eligible returns', 'Process refunds', 'Send status updates', 'Flag suspicious patterns'], dataSources: ['Orders', 'Customers', 'Refunds'], defaultInstructions: 'Handle return requests. Auto-approve under ₹500.' },
+                { id: 'cart-recovery', name: 'Cart Recovery', icon: '🛒', publisher: 'OpenStore', rating: 4.9, reviews: 89, colorSubtle: 'var(--orange-subtle)', category: 'Sales', description: 'Recover abandoned carts with WhatsApp follow-ups.', capabilities: ['Detect abandoned carts', 'Send timed nudges', 'Apply discount ladders'], dataSources: ['Orders', 'Customers', 'Discounts'], defaultInstructions: 'Recover abandoned carts. Offer 10% after 24h.' },
+                { id: 'support-hero', name: 'Support Hero', icon: '💬', publisher: 'OpenStore', rating: 4.7, reviews: 156, colorSubtle: 'var(--purple-subtle)', category: 'Support', description: 'Answer customer queries 24/7 on WhatsApp.', capabilities: ['Resolve WISMO queries', 'Share tracking', 'Handle FAQs'], dataSources: ['Orders', 'Customers', 'Notifications'], defaultInstructions: 'Answer queries politely. Escalate complex issues.' },
+                { id: 'inventory-guardian', name: 'Inventory Guardian', icon: '📦', publisher: 'StockSmart', rating: 4.8, reviews: 92, colorSubtle: 'var(--blue-subtle)', category: 'Operations', description: 'AI demand forecasting and reorder triggers.', capabilities: ['Forecast demand', 'Reorder alerts', 'Track stockout risk'], dataSources: ['Inventory', 'Products', 'Analytics'], defaultInstructions: 'Alert when stock drops below 10 units.' },
+                { id: 'review-manager', name: 'Review Manager', icon: '⭐', publisher: 'OpenStore', rating: 4.6, reviews: 67, colorSubtle: 'var(--yellow-subtle)', category: 'Marketing', description: 'Request reviews and respond to feedback.', capabilities: ['Request reviews post-delivery', 'Thank positive reviewers', 'Flag negative reviews'], dataSources: ['Orders', 'Customers', 'Notifications'], defaultInstructions: 'Request reviews 3 days after delivery.' },
+                { id: 'pricing-wizard', name: 'Pricing Wizard', icon: '🏷️', publisher: 'PriceWise', rating: 4.5, reviews: 43, colorSubtle: 'var(--yellow-subtle)', category: 'Sales', description: 'Optimize prices based on demand and inventory.', capabilities: ['Track velocity', 'Recommend prices', 'Auto-markdowns'], dataSources: ['Products', 'Inventory', 'Analytics'], defaultInstructions: 'Suggest price changes for slow movers.' }
+            ],
+            connections: {
+                platform: [
+                    { id: 'orders', name: 'Orders', icon: '📋', description: 'Order data and history', connected: true },
+                    { id: 'customers', name: 'Customers', icon: '👥', description: 'Customer profiles and segments', connected: true },
+                    { id: 'products', name: 'Products', icon: '🏷️', description: 'Product catalog', connected: true },
+                    { id: 'inventory', name: 'Inventory', icon: '📦', description: 'Stock levels', connected: true },
+                    { id: 'refunds', name: 'Refunds', icon: '💰', description: 'Refund processing', connected: true },
+                    { id: 'analytics', name: 'Analytics', icon: '📊', description: 'Sales and performance data', connected: true },
+                    { id: 'notifications', name: 'Notifications', icon: '📱', description: 'WhatsApp & Email', connected: true }
+                ],
+                external: [
+                    { id: 'shiprocket', name: 'Shiprocket', icon: '🚚', description: 'Shipping and tracking', connected: true },
+                    { id: 'whatsapp', name: 'WhatsApp Business', icon: '💬', description: 'Customer messaging', connected: false },
+                    { id: 'klaviyo', name: 'Klaviyo', icon: '📧', description: 'Email marketing', connected: false },
+                    { id: 'razorpay', name: 'Razorpay', icon: '💳', description: 'Payments', connected: false },
+                    { id: 'gokwik', name: 'GoKwik', icon: '🛒', description: 'Checkout optimization', connected: false }
+                ],
+                mcp: [
+                    { id: 'mcp-support-ops', name: 'Support Ops MCP', icon: '🧩', description: 'Escalation tooling and policy tools', serverUrl: 'https://mcp.support.local/sse', transport: 'SSE', connected: true }
+                ]
+            },
+            templates: [
+                { id: 'returns', name: 'Returns Handler', icon: '🔄', description: 'Process return requests and refunds', instructions: 'Handle return requests. Auto-approve under ₹500 for good customers.', dataSources: ['Orders', 'Customers', 'Refunds'] },
+                { id: 'support', name: 'Customer Support', icon: '💬', description: 'Answer queries and track orders', instructions: 'Answer customer queries. Provide order status. Escalate complex issues.', dataSources: ['Orders', 'Customers', 'Notifications'] },
+                { id: 'cart', name: 'Cart Recovery', icon: '🛒', description: 'Recover abandoned carts', instructions: 'Send reminder after 1 hour. Offer 10% discount for carts over ₹1000.', dataSources: ['Orders', 'Customers', 'Discounts'] },
+                { id: 'inventory', name: 'Inventory Monitor', icon: '📦', description: 'Track stock and suggest reorders', instructions: 'Alert when stock below 10 units. Suggest reorder quantities.', dataSources: ['Inventory', 'Products', 'Analytics'] },
+                { id: 'reviews', name: 'Review Collector', icon: '⭐', description: 'Request and manage reviews', instructions: 'Request reviews 3 days after delivery. Alert me about negative reviews.', dataSources: ['Orders', 'Customers', 'Notifications'] },
+                { id: 'shipping', name: 'Shipping Updates', icon: '🚚', description: 'Proactive delivery notifications', instructions: 'Send updates when shipped, out for delivery, and delivered.', dataSources: ['Orders', 'Notifications', 'Shiprocket'] }
+            ]
+        };
+
+        const scratchFlow = [
+            { key: 'goal', question: 'What job should this agent own end-to-end?', placeholder: 'e.g. Handle COD confirmations on WhatsApp' },
+            { key: 'name', question: 'What should we call this agent?', placeholder: 'e.g. COD Confirmation Agent' },
+            { key: 'instructions', question: 'How should it behave? Include rules and tone.', placeholder: 'e.g. Verify address, confirm intent, and keep messages short and polite.' },
+            { key: 'dataSources', question: 'Select data sources this agent can use.' },
+            { key: 'escalation', question: 'When should it ask for your approval?', placeholder: 'e.g. High-risk orders or repeat failed confirmations' },
+            { key: 'autonomyLimit', question: 'Set an autonomy limit in ₹ for auto-actions (number only).', placeholder: 'e.g. 500' }
+        ];
+
+        // ==================== INIT ====================
+        document.addEventListener('DOMContentLoaded', () => {
+            renderSidebarAgents();
+            renderMessages();
+            renderAgentsPage();
+            renderMarketplacePage();
+            renderConnectionsPage();
+            renderNewAgentPage();
+            setupChatInput();
+            updatePendingBadge();
+            showPage(state.currentPage);
+        });
+
+        // ==================== NAVIGATION ====================
+        function showPage(pageId) {
+            const page = document.getElementById('page-' + pageId);
+            if (!page) return;
+
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+            page.classList.add('active');
+
+            document.querySelectorAll('.nav-item[data-page], .mobile-nav-item[data-page]').forEach(item => {
+                item.classList.remove('active');
+            });
+
+            document.querySelectorAll(`[data-page="${pageId}"]`).forEach(item => {
+                item.classList.add('active');
+            });
+            state.currentPage = pageId;
+        }
+
+        // ==================== SIDEBAR ====================
+        function renderSidebarAgents() {
+            const container = document.getElementById('sidebar-agents');
+            container.innerHTML = state.agents.map(a => `
+                <div class="agent-list-item" onclick="openAgentDetail('${a.id}')">
+                    <div class="agent-list-avatar" style="background: ${a.colorSubtle};">${a.icon}</div>
+                    <span class="agent-list-name">@${a.handle}</span>
+                    <div class="agent-list-status"></div>
+                </div>
+            `).join('');
+        }
+
+        // ==================== CONVERSATIONS ====================
+        function renderMessages() {
+            const container = document.getElementById('messages-container');
+            let html = '';
+
+            state.pendingApprovals.forEach(approval => {
+                const agent = state.agents.find(a => a.id === approval.agentId);
+                html += `
+                    <div class="message" data-id="${approval.id}">
+                        <div class="message-avatar" style="background: ${agent.colorSubtle};">${agent.icon}</div>
+                        <div class="message-content">
+                            <div class="message-header">
+                                <span class="message-sender">@${agent.handle}</span>
+                                <span class="message-badge"><span class="message-badge-dot"></span> ${approval.type === 'guidance' ? 'Needs guidance' : 'Needs approval'}</span>
+                                <span class="message-time">${approval.time}</span>
+                            </div>
+                            <div class="message-body"><p>${approval.title}</p></div>
+                            <div class="message-card">
+                                <div class="message-card-header">${approval.type === 'approval' ? 'Request Details' : approval.type === 'guidance' ? 'Context' : 'Recommendation'}</div>
+                                ${Object.entries(approval.details).map(([k, v]) => `<div class="message-card-row"><span class="message-card-label">${k}</span><span class="message-card-value">${v}</span></div>`).join('')}
+                            </div>
+                            <div class="message-hint">💡 ${approval.reason}</div>
+                            <div class="message-actions">
+                                ${approval.actions.map((action, i) => `<button class="btn ${i === 0 ? 'btn-primary' : 'btn-secondary'}" onclick="handleAction('${approval.id}', '${action}')">${action}</button>`).join('')}
+                            </div>
+                        </div>
+                    </div>
+                `;
+            });
+
+            // Add a completed action
+            html += `
+                <div class="message">
+                    <div class="message-avatar" style="background: var(--accent-subtle);">🔄</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-sender">@returns</span>
+                            <span class="message-time">15 min ago</span>
+                        </div>
+                        <div class="message-body">
+                            <p>Processed refund for Order #1234. Amount: <strong>₹450</strong>. Auto-approved (within ₹500 limit).</p>
+                        </div>
+                    </div>
+                </div>
+            `;
+
+            container.innerHTML = html;
+        }
+
+        function setupChatInput() {
+            const input = document.getElementById('chat-input');
+            input.addEventListener('input', function() {
+                this.style.height = 'auto';
+                this.style.height = Math.min(this.scrollHeight, 200) + 'px';
+            });
+            input.addEventListener('keydown', function(e) {
+                if (e.key === 'Enter' && !e.shiftKey) {
+                    e.preventDefault();
+                    sendMessage();
+                }
+            });
+        }
+
+        function sendMessage() {
+            const input = document.getElementById('chat-input');
+            const text = input.value.trim();
+            if (!text) return;
+
+            const container = document.getElementById('messages-container');
+
+            // User message
+            container.innerHTML += `
+                <div class="message">
+                    <div class="message-avatar" style="background: var(--bg-elevated);">👤</div>
+                    <div class="message-content">
+                        <div class="message-header">
+                            <span class="message-sender">You</span>
+                            <span class="message-time">Just now</span>
+                        </div>
+                        <div class="message-body"><p>${escapeHtml(text)}</p></div>
+                    </div>
+                </div>
+            `;
+
+            input.value = '';
+            input.style.height = 'auto';
+
+            // Agent response
+            setTimeout(() => {
+                let response = '';
+                if (text.toLowerCase().includes('@returns')) {
+                    response = `<div class="message-avatar" style="background: var(--accent-subtle);">🔄</div>
+                        <div class="message-content">
+                            <div class="message-header"><span class="message-sender">@returns</span><span class="message-time">Just now</span></div>
+                            <div class="message-body"><p>Today I've processed <strong>5 refunds</strong> totaling ₹3,240. 4 auto-approved, 1 pending your approval.</p></div>
+                        </div>`;
+                } else if (text.toLowerCase().includes('@inventory')) {
+                    response = `<div class="message-avatar" style="background: var(--blue-subtle);">📦</div>
+                        <div class="message-content">
+                            <div class="message-header"><span class="message-sender">@inventory</span><span class="message-time">Just now</span></div>
+                            <div class="message-body"><p>Tracking <strong>234 SKUs</strong>. 3 items critical. Best seller: Navy Polo (M) with 12 sold.</p></div>
+                        </div>`;
+                } else if (text.toLowerCase().includes('@support')) {
+                    response = `<div class="message-avatar" style="background: var(--purple-subtle);">💬</div>
+                        <div class="message-content">
+                            <div class="message-header"><span class="message-sender">@support</span><span class="message-time">Just now</span></div>
+                            <div class="message-body"><p>Handled <strong>23 queries</strong> today. 21 resolved, 2 escalated. Satisfaction: 94%.</p></div>
+                        </div>`;
+                } else {
+                    response = `<div class="message-avatar" style="background: var(--accent-subtle);">🤖</div>
+                        <div class="message-content">
+                            <div class="message-header"><span class="message-sender">OpenStore</span><span class="message-time">Just now</span></div>
+                            <div class="message-body">
+                                <p>Mention an agent with @:</p>
+                                <p><span class="mention" onclick="insertMention('returns')">@returns</span> · <span class="mention" onclick="insertMention('support')">@support</span> · <span class="mention" onclick="insertMention('inventory')">@inventory</span></p>
+                            </div>
+                        </div>`;
+                }
+                container.innerHTML += `<div class="message">${response}</div>`;
+                container.scrollTop = container.scrollHeight;
+            }, 500);
+
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function insertMention(handle) {
+            const input = document.getElementById('chat-input');
+            input.value = `@${handle} `;
+            input.focus();
+        }
+
+        function handleAction(id, action) {
+            const approval = state.pendingApprovals.find(a => a.id === id);
+            const agent = state.agents.find(a => a.id === approval.agentId);
+
+            if (action === 'Teach me') {
+                openTeachModal();
+                return;
+            }
+
+            let response = '';
+            if (action === 'Approve') response = `Approved! Processing ₹2,450 refund for Priya Sharma.`;
+            else if (action === 'Reject') response = `Got it. I'll inform the customer.`;
+            else if (action === 'Create PO') response = `Purchase order created for 80 units.`;
+            else if (action === 'Not now') response = `Understood. I'll alert you if stock gets critical.`;
+            else if (action === "I'll handle") response = `Got it. Taking you out of the loop on this one.`;
+
+            state.pendingApprovals = state.pendingApprovals.filter(a => a.id !== id);
+            renderMessages();
+            addAgentMessage(agent, response);
+            updatePendingBadge();
+        }
+
+        function addAgentMessage(agent, text) {
+            const container = document.getElementById('messages-container');
+            container.innerHTML += `
+                <div class="message">
+                    <div class="message-avatar" style="background: ${agent.colorSubtle};">${agent.icon}</div>
+                    <div class="message-content">
+                        <div class="message-header"><span class="message-sender">@${agent.handle}</span><span class="message-time">Just now</span></div>
+                        <div class="message-body"><p>${text}</p></div>
+                    </div>
+                </div>
+            `;
+            container.scrollTop = container.scrollHeight;
+        }
+
+        function updatePendingBadge() {
+            const badge = document.getElementById('pending-badge');
+            const mobileBadge = document.getElementById('mobile-pending-badge');
+            const pendingCount = document.getElementById('conversation-pending-count');
+            const count = state.pendingApprovals.length;
+
+            if (badge) {
+                badge.textContent = count;
+                badge.style.display = count > 0 ? 'block' : 'none';
+            }
+
+            if (mobileBadge) {
+                mobileBadge.textContent = count;
+                mobileBadge.style.display = count > 0 ? 'inline-flex' : 'none';
+            }
+
+            if (pendingCount) {
+                pendingCount.textContent = count;
+            }
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        // ==================== AGENTS PAGE ====================
+        function renderAgentsPage() {
+            const grid = document.getElementById('agents-grid');
+            let html = state.agents.map(a => `
+                <div class="agent-card" onclick="openAgentDetail('${a.id}')">
+                    <div class="agent-card-header">
+                        <div class="agent-card-avatar" style="background: ${a.colorSubtle};">${a.icon}</div>
+                        <div class="agent-card-info">
+                            <div class="agent-card-name">${a.name}</div>
+                            <div class="agent-card-handle">@${a.handle}</div>
+                        </div>
+                        <div class="agent-card-status"><div class="agent-card-status-dot"></div> Active</div>
+                    </div>
+                    <div class="agent-card-description">${a.instructions.substring(0, 80)}...</div>
+                    <div class="agent-card-stats">
+                        <div class="agent-card-stat"><span class="agent-card-stat-value">${a.actionsToday}</span> <span class="agent-card-stat-label">today</span></div>
+                        <div class="agent-card-stat"><span class="agent-card-stat-value">₹${a.autonomyLimit}</span> <span class="agent-card-stat-label">limit</span></div>
+                    </div>
+                </div>
+            `).join('');
+
+            html += `
+                <div class="new-agent-card" onclick="showPage('new-agent')">
+                    <div class="new-agent-card-icon">+</div>
+                    <div class="new-agent-card-text">Create New Agent</div>
+                </div>
+            `;
+
+            grid.innerHTML = html;
+        }
+
+        function openAgentDetail(agentId) {
+            state.currentAgent = agentId;
+            const agent = state.agents.find(a => a.id === agentId);
+            document.getElementById('agent-detail-title').textContent = agent.name;
+
+            const icons = { 'Orders': '📋', 'Customers': '👥', 'Products': '🏷️', 'Inventory': '📦', 'Refunds': '💰', 'Notifications': '📱', 'Analytics': '📊', 'Shiprocket': '🚚', 'Discounts': '🎫' };
+
+            document.getElementById('agent-detail-content').innerHTML = `
+                <div class="agent-detail-header">
+                    <div class="agent-detail-avatar" style="background: ${agent.colorSubtle};">${agent.icon}</div>
+                    <div class="agent-detail-info">
+                        <div class="agent-detail-name">${agent.name}</div>
+                        <div class="agent-detail-handle">@${agent.handle}</div>
+                        <div class="agent-detail-status"><div class="agent-card-status-dot"></div> Active</div>
+                    </div>
+                </div>
+
+                <div class="tabs">
+                    <button class="tab active" data-tab="graph" onclick="switchTab('graph', this)">Logic Graph</button>
+                    <button class="tab" data-tab="instructions" onclick="switchTab('instructions', this)">Instructions</button>
+                    <button class="tab" data-tab="data" onclick="switchTab('data', this)">Data Sources</button>
+                    <button class="tab" data-tab="activity" onclick="switchTab('activity', this)">Activity</button>
+                </div>
+
+                <div id="tab-graph" class="tab-content active">
+                    ${renderAgentLogicGraph(agent)}
+                </div>
+
+                <div id="tab-instructions" class="tab-content">
+                    <div class="form-section">
+                        <label class="form-label">Instructions</label>
+                        <textarea class="form-input form-textarea" id="agent-instructions">${agent.instructions}</textarea>
+                        <div class="form-hint">Tell this agent how to behave and what rules to follow</div>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="form-label">Autonomy Level</label>
+                        <div class="autonomy-control">
+                            <div class="autonomy-header">
+                                <span class="autonomy-label">Auto-approve up to</span>
+                                <span class="autonomy-value" id="autonomy-display">₹${agent.autonomyLimit}</span>
+                            </div>
+                            <input type="range" class="autonomy-slider" min="0" max="5000" step="100" value="${agent.autonomyLimit}" id="autonomy-slider" oninput="document.getElementById('autonomy-display').textContent='₹'+this.value">
+                            <div class="autonomy-hint">Actions above this amount require your approval</div>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="tab-data" class="tab-content">
+                    <div class="data-source-list">
+                        ${agent.dataSources.map(ds => `
+                            <div class="data-source-item">
+                                <div class="data-source-icon">${icons[ds] || '📦'}</div>
+                                <div>
+                                    <div class="data-source-name">${ds}</div>
+                                    <div class="data-source-source">${['Shiprocket', 'Klaviyo', 'WhatsApp'].includes(ds) ? ds : 'OpenStore'}</div>
+                                </div>
+                                <div class="data-source-status"></div>
+                            </div>
+                        `).join('')}
+                    </div>
+                    <button class="btn btn-secondary" style="margin-top: 16px; width: 100%;" onclick="showPage('connections')">Manage Connections</button>
+                </div>
+
+                <div id="tab-activity" class="tab-content">
+                    <div class="activity-list">
+                        ${agent.activity.map(a => `
+                            <div class="activity-item">
+                                <div class="activity-icon" style="background: ${agent.colorSubtle};">${agent.icon}</div>
+                                <div>
+                                    <div class="activity-text">${a.text}</div>
+                                    <div class="activity-meta">${a.meta}</div>
+                                </div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `;
+
+            showPage('agent-detail');
+        }
+
+        function switchTab(tabId, tabEl) {
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(c => c.classList.remove('active'));
+            if (tabEl) tabEl.classList.add('active');
+            document.getElementById('tab-' + tabId).classList.add('active');
+        }
+
+        function renderAgentLogicGraph(agent) {
+            const graph = getAgentLogicModel(agent);
+            const latestAction = agent.activity[0]?.text || 'No actions executed yet.';
+            const autoPolicy = agent.autonomyLimit > 0
+                ? `Auto actions allowed up to ₹${agent.autonomyLimit}`
+                : 'All financial actions require approval';
+            const safeName = escapeHtml(agent.name);
+            const safeTrigger = escapeHtml(graph.trigger);
+            const safeEvaluate = escapeHtml(graph.evaluate);
+            const safeAutoPath = escapeHtml(graph.autoPath);
+            const safeEscalationPath = escapeHtml(graph.escalationPath);
+            const safeComplete = escapeHtml(graph.complete);
+            const safePolicy = escapeHtml(autoPolicy);
+            const safeLatestAction = escapeHtml(latestAction);
+            return `
+                <div class="logic-graph-card">
+                    <div class="logic-graph-header">
+                        <div>
+                            <div class="logic-graph-title">${safeName} Decision Map</div>
+                            <div class="logic-graph-subtitle">Visual runtime flow used for each incoming event.</div>
+                        </div>
+                        <span class="logic-status-pill">Live</span>
+                    </div>
+
+                    <div class="logic-chip-list">
+                        ${agent.dataSources.map(ds => `<span class="logic-chip">${escapeHtml(ds)}</span>`).join('')}
+                    </div>
+
+                    <div class="logic-canvas">
+                        <div class="logic-flow">
+                            <div class="logic-node">
+                                <div class="logic-node-label">Trigger</div>
+                                <div class="logic-node-text">${safeTrigger}</div>
+                            </div>
+                            <div class="logic-connector"></div>
+                            <div class="logic-node">
+                                <div class="logic-node-label">Evaluate</div>
+                                <div class="logic-node-text">${safeEvaluate}</div>
+                            </div>
+                            <div class="logic-connector"></div>
+                            <div class="logic-branch-grid">
+                                <div class="logic-branch good">
+                                    <div class="logic-branch-title">Auto Execute</div>
+                                    <div class="logic-branch-text">${safeAutoPath}</div>
+                                </div>
+                                <div class="logic-branch warn">
+                                    <div class="logic-branch-title">Escalate To You</div>
+                                    <div class="logic-branch-text">${safeEscalationPath}</div>
+                                </div>
+                            </div>
+                            <div class="logic-connector"></div>
+                            <div class="logic-node">
+                                <div class="logic-node-label">Complete</div>
+                                <div class="logic-node-text">${safeComplete}</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="logic-footer">
+                        <div class="logic-metric"><strong>Policy:</strong> ${safePolicy}</div>
+                        <div class="logic-recent"><strong>Recent:</strong> ${safeLatestAction}</div>
+                    </div>
+                </div>
+            `;
+        }
+
+        function getAgentLogicModel(agent) {
+            const amountRule = agent.autonomyLimit > 0
+                ? `amount is within ₹${agent.autonomyLimit} and no risk signals`
+                : 'risk is low and no financial commitment is needed';
+
+            const model = {
+                trigger: 'A store event or merchant request is received.',
+                evaluate: `Reads ${agent.dataSources.slice(0, 3).join(', ')} and checks policy rules in instructions.`,
+                autoPath: `If ${amountRule}, execute immediately.`,
+                escalationPath: `If beyond limits or ambiguous, create an approval card in conversations.`,
+                complete: 'Logs action, updates connected systems, and posts a short status summary.'
+            };
+
+            if (agent.id === 'returns') {
+                model.trigger = 'New return/refund request arrives from customer chat.';
+                model.evaluate = 'Checks order validity, customer return history, and requested refund amount.';
+                model.autoPath = agent.autonomyLimit > 0
+                    ? `Approve and process refund when amount ≤ ₹${agent.autonomyLimit}.`
+                    : 'Draft decision and wait for your approval.';
+                model.escalationPath = 'Escalate high-value or suspicious requests with context and recommendation.';
+                model.complete = 'Sends customer update and records decision in refunds timeline.';
+            } else if (agent.id === 'support') {
+                model.trigger = 'Incoming support query on WhatsApp or store chat.';
+                model.evaluate = 'Classifies query intent, pulls order details, and checks known resolution playbooks.';
+                model.autoPath = 'Responds instantly for FAQ, status, and policy queries.';
+                model.escalationPath = 'Escalates sensitive, high-friction, or policy-exception conversations.';
+                model.complete = 'Publishes reply and saves conversation outcome for future answers.';
+            } else if (agent.id === 'inventory') {
+                model.trigger = 'Stock level or demand signal changes.';
+                model.evaluate = 'Combines inventory depth, sales velocity, and stockout risk horizon.';
+                model.autoPath = 'Sends low-stock alerts and recommended reorder quantity.';
+                model.escalationPath = 'Asks for approval before purchase-order creation or high-volume reorder.';
+                model.complete = 'Updates activity feed and stores latest risk state per SKU.';
+            }
+
+            return model;
+        }
+
+        function saveCurrentAgent() {
+            const agent = state.agents.find(a => a.id === state.currentAgent);
+            agent.instructions = document.getElementById('agent-instructions').value;
+            agent.autonomyLimit = parseInt(document.getElementById('autonomy-slider').value);
+            addAgentMessage(agent, `Updated! Now auto-approving up to ₹${agent.autonomyLimit}.`);
+            showPage('conversations');
+        }
+
+        function pauseCurrentAgent() {
+            const agent = state.agents.find(a => a.id === state.currentAgent);
+            addAgentMessage(agent, `I'm now paused. You can resume me anytime.`);
+            showPage('agents');
+        }
+
+        // ==================== NEW AGENT PAGE ====================
+        function renderNewAgentPage() {
+            state.newAgentStep = 'templates';
+            state.newAgentData = null;
+            state.scratchBuilder = null;
+            renderNewAgentContent();
+        }
+
+        function renderNewAgentContent() {
+            const container = document.getElementById('new-agent-content');
+
+            if (state.newAgentStep === 'templates') {
+                container.innerHTML = `
+                    <div class="template-section">
+                        <div class="template-section-title">Start from a template</div>
+                        <div class="template-grid">
+                            ${state.templates.map(t => `
+                                <div class="template-card" onclick="selectTemplate('${t.id}')">
+                                    <div class="template-card-icon" style="background: var(--accent-subtle);">${t.icon}</div>
+                                    <div class="template-card-name">${t.name}</div>
+                                    <div class="template-card-description">${t.description}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    </div>
+
+                    <div class="divider">
+                        <div class="divider-line"></div>
+                        <span class="divider-text">or</span>
+                        <div class="divider-line"></div>
+                    </div>
+
+                    <div class="template-card scratch-card" onclick="startFromScratch()">
+                        <div class="scratch-card-icon">✨</div>
+                        <div class="template-card-name">Start from scratch</div>
+                        <div class="template-card-description">Describe your needs in chat and we'll build the first draft</div>
+                    </div>
+                `;
+            } else if (state.newAgentStep === 'scratch-chat') {
+                container.innerHTML = renderScratchAgentBuilder();
+                const log = document.getElementById('scratch-chat-log');
+                if (log) log.scrollTop = log.scrollHeight;
+            } else if (state.newAgentStep === 'configure') {
+                const template = state.newAgentData;
+                container.innerHTML = `
+                    <div class="form-section">
+                        <label class="form-label">Agent Name</label>
+                        <input type="text" class="form-input" id="new-agent-name" value="${template?.name || ''}" placeholder="e.g., Returns Handler">
+                    </div>
+
+                    <div class="form-section">
+                        <label class="form-label">Instructions</label>
+                        <textarea class="form-input form-textarea" id="new-agent-instructions" placeholder="Tell the agent what to do...">${template?.instructions || ''}</textarea>
+                        <div class="form-hint">Be specific about what the agent should handle and when to ask you</div>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="form-label">Autonomy Level</label>
+                        <div class="autonomy-control">
+                            <div class="autonomy-header">
+                                <span class="autonomy-label">Auto-approve up to</span>
+                                <span class="autonomy-value" id="new-autonomy-display">₹${template?.autonomyLimit ?? 500}</span>
+                            </div>
+                            <input type="range" class="autonomy-slider" min="0" max="5000" step="100" value="${template?.autonomyLimit ?? 500}" id="new-autonomy-slider" oninput="document.getElementById('new-autonomy-display').textContent='₹'+this.value">
+                        </div>
+                    </div>
+
+                    <div class="form-section">
+                        <label class="form-label">Data Sources</label>
+                        <div class="form-hint" style="margin-bottom: 12px;">Select what data this agent can access</div>
+                        <div class="data-source-list" id="new-agent-sources">
+                            ${renderDataSourceSelector(template?.dataSources || [])}
+                        </div>
+                    </div>
+
+                    <div style="display: flex; gap: 12px; margin-top: 24px;">
+                        <button class="btn btn-secondary" onclick="renderNewAgentPage()" style="flex: 1;">Back</button>
+                        <button class="btn btn-primary" onclick="createNewAgent()" style="flex: 1;">Create Agent</button>
+                    </div>
+                `;
+            } else if (state.newAgentStep === 'creating') {
+                container.innerHTML = `
+                    <div class="processing-state">
+                        <div class="processing-spinner"></div>
+                        <div class="processing-text">Setting up your agent...</div>
+                        <div class="processing-subtext">Connecting data sources</div>
+                    </div>
+                `;
+                setTimeout(() => {
+                    state.newAgentStep = 'success';
+                    renderNewAgentContent();
+                }, 2000);
+            } else if (state.newAgentStep === 'success') {
+                container.innerHTML = `
+                    <div class="success-state">
+                        <div class="success-icon">✓</div>
+                        <div class="success-title">${state.newAgentData.name} is ready!</div>
+                        <div class="success-subtitle">Your agent is now active and ready to work.</div>
+                        <button class="btn btn-primary" style="margin-top: 24px;" onclick="finishNewAgent()">Start chatting</button>
+                    </div>
+                `;
+            }
+        }
+
+        function getConnectedDataSources() {
+            const mcpSources = state.connections.mcp
+                .filter(c => c.connected)
+                .map(c => ({
+                    id: c.id,
+                    name: c.name,
+                    icon: c.icon || '🧩',
+                    description: `MCP • ${c.transport} • ${c.serverUrl}`
+                }));
+            return [
+                ...state.connections.platform,
+                ...state.connections.external.filter(c => c.connected),
+                ...mcpSources
+            ];
+        }
+
+        function renderDataSourceSelector(selected) {
+            const all = getConnectedDataSources();
+            return all.map(ds => `
+                <div class="data-source-item" style="cursor: pointer;" onclick="toggleDataSource(this, '${ds.id}')" data-selected="${selected.includes(ds.name)}">
+                    <div class="data-source-icon">${ds.icon}</div>
+                    <div>
+                        <div class="data-source-name">${ds.name}</div>
+                        <div class="data-source-source">${ds.description}</div>
+                    </div>
+                    <div style="margin-left: auto; width: 18px; height: 18px; border: 2px solid var(--border); border-radius: 4px; display: flex; align-items: center; justify-content: center; color: transparent; transition: all 0.15s;" class="ds-check ${selected.includes(ds.name) ? 'checked' : ''}">
+                        <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"><polyline points="20 6 9 17 4 12"/></svg>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleDataSource(el, id) {
+            const check = el.querySelector('.ds-check');
+            check.classList.toggle('checked');
+            if (check.classList.contains('checked')) {
+                check.style.background = 'var(--accent)';
+                check.style.borderColor = 'var(--accent)';
+                check.style.color = 'white';
+            } else {
+                check.style.background = 'transparent';
+                check.style.borderColor = 'var(--border)';
+                check.style.color = 'transparent';
+            }
+        }
+
+        function selectTemplate(templateId) {
+            const template = state.templates.find(t => t.id === templateId);
+            state.newAgentData = { ...template };
+            state.newAgentStep = 'configure';
+            renderNewAgentContent();
+        }
+
+        function startFromScratch() {
+            initScratchBuilder();
+            state.newAgentStep = 'scratch-chat';
+            renderNewAgentContent();
+        }
+
+        function createNewAgent() {
+            const name = document.getElementById('new-agent-name').value || 'New Agent';
+            const instructions = document.getElementById('new-agent-instructions').value;
+            const autonomy = parseInt(document.getElementById('new-autonomy-slider').value, 10);
+
+            const selectedSources = [];
+            document.querySelectorAll('.ds-check.checked').forEach(el => {
+                const item = el.closest('.data-source-item');
+                selectedSources.push(item.querySelector('.data-source-name').textContent);
+            });
+
+            state.newAgentData = {
+                name,
+                instructions,
+                autonomyLimit: Number.isNaN(autonomy) ? 0 : autonomy,
+                dataSources: selectedSources
+            };
+            state.newAgentStep = 'creating';
+            renderNewAgentContent();
+        }
+
+        function initScratchBuilder() {
+            const defaultSources = getConnectedDataSources().slice(0, 2).map(ds => ds.name);
+            state.scratchBuilder = {
+                stepIndex: 0,
+                suggestedName: '',
+                answers: {
+                    goal: '',
+                    name: '',
+                    instructions: '',
+                    dataSources: defaultSources.length ? defaultSources : ['Orders', 'Customers'],
+                    escalation: '',
+                    autonomyLimit: 500
+                },
+                messages: [
+                    { role: 'assistant', text: "Let's build your custom agent together in a few steps." }
+                ]
+            };
+            askCurrentScratchQuestion();
+        }
+
+        function renderScratchAgentBuilder() {
+            const builder = state.scratchBuilder;
+            if (!builder) return '';
+
+            const step = scratchFlow[builder.stepIndex];
+            const isReview = builder.stepIndex >= scratchFlow.length;
+            const quickReplies = step ? getScratchQuickReplies(step.key) : [];
+            const inputPlaceholder = step ? step.placeholder || 'Type your answer' : '';
+            const connectedSources = getConnectedDataSources();
+            const completionPct = Math.round((Math.min(builder.stepIndex, scratchFlow.length) / scratchFlow.length) * 100);
+            const draft = state.newAgentData || buildScratchAgentDraft();
+            const draftSources = draft.dataSources || [];
+
+            return `
+                <div class="scratch-builder">
+                    <div class="scratch-builder-header">
+                        <div class="scratch-builder-headline">
+                            <div>
+                                <div class="scratch-builder-title">Design Agent from Scratch</div>
+                                <div class="scratch-builder-subtitle">Step ${Math.min(builder.stepIndex + 1, scratchFlow.length)} of ${scratchFlow.length}</div>
+                            </div>
+                            <span class="logic-status-pill">${completionPct}% complete</span>
+                        </div>
+                        <div class="scratch-progress">
+                            <div class="scratch-progress-bar" style="width: ${completionPct}%;"></div>
+                        </div>
+                    </div>
+
+                    <div class="scratch-layout">
+                        <div class="scratch-main">
+                            <div class="scratch-chat-log" id="scratch-chat-log">
+                                ${builder.messages.map(msg => `
+                                    <div class="scratch-message ${msg.role}">
+                                        ${escapeHtml(msg.text).replace(/\n/g, '<br>')}
+                                    </div>
+                                `).join('')}
+
+                                ${step && step.key === 'dataSources' ? `
+                                    <div class="scratch-sources">
+                                        <div class="scratch-sources-title">Pick sources this agent can access right now:</div>
+                                        <div class="scratch-source-grid">
+                                            ${connectedSources.map(source => `
+                                                <div class="scratch-source-chip ${builder.answers.dataSources.includes(source.name) ? 'selected' : ''}" onclick="toggleScratchSource('${source.name.replace(/'/g, "\\'")}')">
+                                                    <span>${source.icon}</span>
+                                                    <span>${escapeHtml(source.name)}</span>
+                                                </div>
+                                            `).join('')}
+                                        </div>
+                                    </div>
+                                ` : ''}
+
+                                ${isReview ? `
+                                    <div class="scratch-summary">
+                                        <div class="scratch-summary-row"><span class="scratch-summary-key">Name</span><span class="scratch-summary-value">${escapeHtml(draft.name)}</span></div>
+                                        <div class="scratch-summary-row"><span class="scratch-summary-key">Goal</span><span class="scratch-summary-value">${escapeHtml(builder.answers.goal)}</span></div>
+                                        <div class="scratch-summary-row"><span class="scratch-summary-key">Autonomy</span><span class="scratch-summary-value">₹${draft.autonomyLimit}</span></div>
+                                        <div class="scratch-summary-row"><span class="scratch-summary-key">Data Sources</span><span class="scratch-summary-value">${draft.dataSources.map(escapeHtml).join(', ')}</span></div>
+                                    </div>
+                                ` : ''}
+                            </div>
+
+                            ${!isReview && step && step.key !== 'dataSources' ? `
+                                ${quickReplies.length ? `
+                                    <div class="scratch-quick">
+                                        ${quickReplies.map(reply => `<button type="button" onclick='submitScratchQuickReply(${JSON.stringify(reply)})'>${escapeHtml(reply)}</button>`).join('')}
+                                    </div>
+                                ` : ''}
+                                <div class="scratch-composer">
+                                    <input id="scratch-input" class="scratch-composer-input" placeholder="${escapeHtml(inputPlaceholder)}" onkeydown="if(event.key==='Enter'){event.preventDefault();submitScratchMessage();}">
+                                    <button class="btn btn-primary" onclick="submitScratchMessage()">Send</button>
+                                </div>
+                            ` : ''}
+
+                            ${step && step.key === 'dataSources' ? `
+                                <div class="scratch-actions">
+                                    <button class="btn btn-secondary" onclick="renderNewAgentPage()">Back</button>
+                                    <button class="btn btn-primary" onclick="confirmScratchSources()">Use Selected Sources</button>
+                                </div>
+                            ` : ''}
+
+                            ${isReview ? `
+                                <div class="scratch-actions">
+                                    <button class="btn btn-secondary" onclick="renderNewAgentPage()">Start Over</button>
+                                    <button class="btn btn-primary" onclick="createScratchAgentFromChat()">Create Agent</button>
+                                </div>
+                            ` : ''}
+                        </div>
+
+                        <aside class="scratch-preview">
+                            <div>
+                                <div class="scratch-preview-title">Live Draft</div>
+                                <div class="scratch-preview-name">${escapeHtml(draft.name || builder.suggestedName || 'Untitled Agent')}</div>
+                            </div>
+
+                            <div class="scratch-preview-section">
+                                <div class="scratch-preview-label">Objective</div>
+                                <div class="scratch-preview-value">${escapeHtml(builder.answers.goal || 'Define what this agent should own end-to-end.')}</div>
+                            </div>
+
+                            <div class="scratch-preview-section">
+                                <div class="scratch-preview-label">Escalation</div>
+                                <div class="scratch-preview-value">${escapeHtml(builder.answers.escalation || 'Escalation policy not set yet.')}</div>
+                            </div>
+
+                            <div class="scratch-preview-section">
+                                <div class="scratch-preview-label">Autonomy Limit</div>
+                                <div class="scratch-preview-value">₹${draft.autonomyLimit}</div>
+                            </div>
+
+                            <div class="scratch-preview-section">
+                                <div class="scratch-preview-label">Connected Data</div>
+                                <div class="scratch-preview-sources">
+                                    ${draftSources.length ? draftSources.map(source => `<span>${escapeHtml(source)}</span>`).join('') : '<span>No sources selected</span>'}
+                                </div>
+                            </div>
+                        </aside>
+                    </div>
+                </div>
+            `;
+        }
+
+        function askCurrentScratchQuestion() {
+            const builder = state.scratchBuilder;
+            const step = scratchFlow[builder.stepIndex];
+            if (!step) return;
+
+            let question = step.question;
+            if (step.key === 'name' && builder.answers.goal) {
+                builder.suggestedName = suggestAgentName(builder.answers.goal);
+                question += ` Suggested: "${builder.suggestedName}".`;
+            }
+            builder.messages.push({ role: 'assistant', text: question });
+        }
+
+        function getScratchQuickReplies(stepKey) {
+            const builder = state.scratchBuilder;
+            if (stepKey === 'goal') return ['Handle returns', 'Answer support chats', 'Recover abandoned carts'];
+            if (stepKey === 'name' && builder?.suggestedName) return [builder.suggestedName];
+            if (stepKey === 'escalation') return ['High-value orders', 'Suspicious patterns', 'Angry customers'];
+            if (stepKey === 'autonomyLimit') return ['0', '500', '1000'];
+            return [];
+        }
+
+        function submitScratchQuickReply(reply) {
+            const input = document.getElementById('scratch-input');
+            if (!input) return;
+            input.value = reply;
+            submitScratchMessage();
+        }
+
+        function submitScratchMessage() {
+            const builder = state.scratchBuilder;
+            const input = document.getElementById('scratch-input');
+            if (!builder || !input) return;
+
+            const step = scratchFlow[builder.stepIndex];
+            if (!step || step.key === 'dataSources') return;
+
+            const raw = input.value.trim();
+            if (!raw) return;
+
+            let answer = raw;
+            if (step.key === 'autonomyLimit') {
+                const parsed = parseInt(raw.replace(/[^\d]/g, ''), 10);
+                if (Number.isNaN(parsed)) {
+                    builder.messages.push({ role: 'assistant', text: 'Please enter only a number in rupees (example: 500).' });
+                    renderNewAgentContent();
+                    return;
+                }
+                answer = parsed;
+            }
+
+            builder.answers[step.key] = answer;
+            builder.messages.push({ role: 'user', text: String(raw) });
+            builder.stepIndex += 1;
+
+            if (builder.stepIndex < scratchFlow.length) {
+                askCurrentScratchQuestion();
+            } else {
+                state.newAgentData = buildScratchAgentDraft();
+                builder.messages.push({ role: 'assistant', text: "Great. Here's your draft configuration. Review it and create the agent." });
+            }
+
+            renderNewAgentContent();
+        }
+
+        function toggleScratchSource(sourceName) {
+            const selected = state.scratchBuilder.answers.dataSources;
+            const idx = selected.indexOf(sourceName);
+            if (idx >= 0) selected.splice(idx, 1);
+            else selected.push(sourceName);
+            renderNewAgentContent();
+        }
+
+        function confirmScratchSources() {
+            const builder = state.scratchBuilder;
+            const selected = builder.answers.dataSources.length ? builder.answers.dataSources.join(', ') : 'None';
+            builder.messages.push({ role: 'user', text: `Use data sources: ${selected}` });
+            builder.stepIndex += 1;
+
+            if (builder.stepIndex < scratchFlow.length) {
+                askCurrentScratchQuestion();
+                renderNewAgentContent();
+            }
+        }
+
+        function buildScratchAgentDraft() {
+            const builder = state.scratchBuilder;
+            const answers = builder.answers;
+            const name = answers.name || builder.suggestedName || 'New Agent';
+            const instructions = [
+                `Primary objective: ${answers.goal || 'Handle assigned tasks effectively'}.`,
+                `Operating behavior: ${answers.instructions || 'Follow store policy and keep communication clear.'}`,
+                `Escalation rule: ${answers.escalation || 'Escalate uncertain or high-risk actions to merchant approval.'}`,
+                'Always log each action with short context and outcome.'
+            ].join('\n');
+
+            return {
+                name,
+                instructions,
+                autonomyLimit: Number.isFinite(answers.autonomyLimit) ? answers.autonomyLimit : 0,
+                dataSources: answers.dataSources.length ? answers.dataSources : ['Orders', 'Customers']
+            };
+        }
+
+        function createScratchAgentFromChat() {
+            if (!state.newAgentData) state.newAgentData = buildScratchAgentDraft();
+            state.newAgentStep = 'creating';
+            renderNewAgentContent();
+        }
+
+        function suggestAgentName(goal) {
+            const cleaned = goal.replace(/[^a-zA-Z0-9\s]/g, ' ').trim();
+            if (!cleaned) return 'Custom Agent';
+            const words = cleaned.split(/\s+/).slice(0, 3).map(w => w.charAt(0).toUpperCase() + w.slice(1).toLowerCase());
+            return `${words.join(' ')} Agent`;
+        }
+
+        function finishNewAgent() {
+            const handle = state.newAgentData.name.toLowerCase().replace(/[^a-z0-9]/g, '').substring(0, 12) || 'agent';
+            const newAgent = {
+                id: handle,
+                name: state.newAgentData.name,
+                handle: handle,
+                icon: '🤖',
+                color: 'var(--accent)',
+                colorSubtle: 'var(--accent-subtle)',
+                status: 'active',
+                instructions: state.newAgentData.instructions,
+                autonomyLimit: state.newAgentData.autonomyLimit,
+                actionsToday: 0,
+                dataSources: state.newAgentData.dataSources,
+                activity: []
+            };
+
+            state.agents.push(newAgent);
+            renderSidebarAgents();
+            renderAgentsPage();
+            addAgentMessage(newAgent, `Hi! I'm your new ${newAgent.name}. Mention me with @${newAgent.handle}.`);
+            showPage('conversations');
+            renderNewAgentPage();
+        }
+
+        // ==================== MARKETPLACE PAGE ====================
+        function renderMarketplacePage() {
+            const grid = document.getElementById('marketplace-grid');
+            grid.innerHTML = state.marketplace.map(m => `
+                <div class="marketplace-card" onclick="openMarketplaceDetail('${m.id}')">
+                    <div class="marketplace-card-body">
+                        <div class="marketplace-card-header">
+                            <div class="marketplace-card-icon" style="background: ${m.colorSubtle};">${m.icon}</div>
+                            <div>
+                                <div class="marketplace-card-name">${m.name}</div>
+                                <div class="marketplace-card-publisher">by ${m.publisher}</div>
+                            </div>
+                        </div>
+                        <div class="marketplace-card-description">${m.description}</div>
+                        <div class="marketplace-card-meta">
+                            <div class="marketplace-card-rating"><span class="star">★</span> ${m.rating}</div>
+                            <span>${m.reviews} reviews</span>
+                            <span>${m.category}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function openMarketplaceDetail(itemId) {
+            const item = state.marketplace.find(m => m.id === itemId);
+            state.currentMarketplaceItem = itemId;
+            document.getElementById('marketplace-detail-title').textContent = item.name;
+
+            document.getElementById('marketplace-detail-content').innerHTML = `
+                <div class="detail-header">
+                    <div class="detail-icon" style="background: ${item.colorSubtle};">${item.icon}</div>
+                    <div class="detail-info">
+                        <div class="detail-name">${item.name}</div>
+                        <div class="detail-publisher">by ${item.publisher}</div>
+                        <div class="detail-meta">
+                            <span>★ ${item.rating} (${item.reviews} reviews)</span>
+                            <span>${item.category}</span>
+                        </div>
+                    </div>
+                    <div class="detail-actions">
+                        <button class="btn btn-primary" onclick="installMarketplaceAgent()">Install Agent</button>
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-section-title">Description</div>
+                    <div class="detail-description">${item.description}</div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-section-title">Capabilities</div>
+                    <div class="capability-list">
+                        ${item.capabilities.map(c => `
+                            <div class="capability-item">
+                                <div class="capability-icon">✓</div>
+                                <div class="capability-text">${c}</div>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+
+                <div class="detail-section">
+                    <div class="detail-section-title">Required Data</div>
+                    <div class="tag-list">
+                        ${item.dataSources.map(ds => `<span class="tag">${ds}</span>`).join('')}
+                    </div>
+                </div>
+            `;
+
+            showPage('marketplace-detail');
+        }
+
+        function installMarketplaceAgent() {
+            const item = state.marketplace.find(m => m.id === state.currentMarketplaceItem);
+            const handle = item.name.toLowerCase().replace(/[^a-z0-9]/g, '').substring(0, 12);
+
+            const newAgent = {
+                id: handle,
+                name: item.name,
+                handle: handle,
+                icon: item.icon,
+                color: 'var(--accent)',
+                colorSubtle: item.colorSubtle,
+                status: 'active',
+                instructions: item.defaultInstructions,
+                autonomyLimit: 500,
+                actionsToday: 0,
+                dataSources: item.dataSources,
+                activity: []
+            };
+
+            state.agents.push(newAgent);
+            renderSidebarAgents();
+            renderAgentsPage();
+            addAgentMessage(newAgent, `Hi! I'm ${item.name}. I've been set up with best practices. Customize me anytime!`);
+            showPage('conversations');
+        }
+
+        // ==================== CONNECTIONS PAGE ====================
+        function renderConnectionsPage() {
+            const container = document.getElementById('connections-content');
+            container.innerHTML = `
+                <div class="connections-section">
+                    <div class="connection-card connections-mcp-cta">
+                        <div class="connection-icon" style="background: var(--accent-subtle);">🧩</div>
+                        <div class="connection-info">
+                            <div class="connection-name">Add MCP Connection <span class="connection-code">Model Context Protocol</span></div>
+                            <div class="connection-description">Connect custom tool servers and expose them as data/capability sources.</div>
+                        </div>
+                        <button class="btn btn-primary connection-action" onclick="openMcpConnectModal()">Add MCP</button>
+                    </div>
+                </div>
+
+                <div class="connections-section">
+                    <div class="connections-section-title">
+                        Platform Data
+                        <span class="connections-section-count">${state.connections.platform.length} connected</span>
+                    </div>
+                    ${state.connections.platform.map(c => `
+                        <div class="connection-card">
+                            <div class="connection-icon" style="background: var(--accent-subtle);">${c.icon}</div>
+                            <div class="connection-info">
+                                <div class="connection-name">${c.name}</div>
+                                <div class="connection-description">${c.description}</div>
+                            </div>
+                            <div class="connection-status connected">
+                                <div class="connection-status-dot"></div>
+                                Connected
+                            </div>
+                        </div>
+                    `).join('')}
+                </div>
+
+                <div class="connections-section">
+                    <div class="connections-section-title">
+                        MCP Servers
+                        <span class="connections-section-count">${state.connections.mcp.filter(c => c.connected).length} connected</span>
+                    </div>
+                    ${state.connections.mcp.length ? state.connections.mcp.map(c => `
+                        <div class="connection-card">
+                            <div class="connection-icon" style="background: ${c.connected ? 'var(--accent-subtle)' : 'var(--bg-tertiary)'};">${c.icon || '🧩'}</div>
+                            <div class="connection-info">
+                                <div class="connection-name">${escapeHtml(c.name)}</div>
+                                <div class="connection-description">${escapeHtml(c.transport || 'SSE')} • ${escapeHtml(c.serverUrl || 'No endpoint')}</div>
+                            </div>
+                            <div class="connection-status connected">
+                                <div class="connection-status-dot"></div>
+                                Connected
+                            </div>
+                        </div>
+                    `).join('') : `
+                        <div class="empty-state" style="padding: 22px 12px;">
+                            <div class="empty-text" style="margin-bottom: 0;">No MCP servers connected yet.</div>
+                        </div>
+                    `}
+                </div>
+
+                <div class="connections-section">
+                    <div class="connections-section-title">
+                        External Services
+                        <span class="connections-section-count">${state.connections.external.filter(c => c.connected).length} connected</span>
+                    </div>
+                    ${state.connections.external.map(c => `
+                        <div class="connection-card">
+                            <div class="connection-icon" style="background: ${c.connected ? 'var(--accent-subtle)' : 'var(--bg-tertiary)'};">${c.icon}</div>
+                            <div class="connection-info">
+                                <div class="connection-name">${c.name}</div>
+                                <div class="connection-description">${c.description}</div>
+                            </div>
+                            ${c.connected ? `
+                                <div class="connection-status connected">
+                                    <div class="connection-status-dot"></div>
+                                    Connected
+                                </div>
+                            ` : `
+                                <button class="btn btn-secondary btn-sm connection-action" onclick="openConnectModal('${c.id}')">Connect</button>
+                            `}
+                        </div>
+                    `).join('')}
+                </div>
+            `;
+        }
+
+        // ==================== MODALS ====================
+        function openTeachModal() {
+            document.getElementById('teach-modal').classList.add('open');
+        }
+
+        function closeTeachModal() {
+            document.getElementById('teach-modal').classList.remove('open');
+        }
+
+        function saveTeaching() {
+            const rules = document.getElementById('teach-rules').value;
+            const agent = state.agents.find(a => a.id === 'support');
+            agent.instructions += '\n\nBulk Discount Rules:\n' + rules;
+
+            closeTeachModal();
+            state.pendingApprovals = state.pendingApprovals.filter(a => a.id !== 'bulk-discount');
+            renderMessages();
+            addAgentMessage(agent, `Learned! I'll now offer 10% for 20+, 15% for 50+, 20% for 100+ units.`);
+            updatePendingBadge();
+        }
+
+        function openConnectModal(serviceId) {
+            const service = state.connections.external.find(c => c.id === serviceId);
+            if (!service) return;
+            state.pendingConnection = serviceId;
+            state.pendingConnectionMode = 'external';
+
+            document.getElementById('connect-modal-title').textContent = `Connect ${service.name}`;
+            document.getElementById('connect-modal-body').innerHTML = `
+                <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--bg-tertiary); display: flex; align-items: center; justify-content: center; font-size: 24px;">${service.icon}</div>
+                    <div>
+                        <div style="font-weight: 600;">${service.name}</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">${service.description}</div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <label class="form-label">API Key</label>
+                    <input type="text" class="form-input" placeholder="Enter your API key">
+                </div>
+                <div class="form-section">
+                    <label class="form-label">API Secret (optional)</label>
+                    <input type="password" class="form-input" placeholder="Enter your API secret">
+                </div>
+            `;
+            document.getElementById('connect-modal-primary').textContent = 'Connect Service';
+            document.getElementById('connect-modal').classList.add('open');
+        }
+
+        function openMcpConnectModal() {
+            state.pendingConnection = null;
+            state.pendingConnectionMode = 'mcp';
+            document.getElementById('connect-modal-title').textContent = 'Add MCP Connection';
+            document.getElementById('connect-modal-body').innerHTML = `
+                <div style="display: flex; align-items: center; gap: 14px; margin-bottom: 20px; padding-bottom: 20px; border-bottom: 1px solid var(--border);">
+                    <div style="width: 48px; height: 48px; border-radius: var(--radius-md); background: var(--accent-subtle); display: flex; align-items: center; justify-content: center; font-size: 24px;">🧩</div>
+                    <div>
+                        <div style="font-weight: 600;">Model Context Protocol</div>
+                        <div style="font-size: 13px; color: var(--text-muted);">Add an MCP server so agents can use custom tools and data.</div>
+                    </div>
+                </div>
+                <div class="form-section">
+                    <label class="form-label">Connection Name</label>
+                    <input id="mcp-name" type="text" class="form-input" placeholder="e.g. Finance MCP">
+                </div>
+                <div class="form-section">
+                    <label class="form-label">Server URL</label>
+                    <input id="mcp-server-url" type="text" class="form-input" placeholder="https://example.com/sse">
+                </div>
+                <div class="form-section">
+                    <label class="form-label">Transport</label>
+                    <select id="mcp-transport" class="form-input">
+                        <option>SSE</option>
+                        <option>Streamable HTTP</option>
+                    </select>
+                </div>
+                <div class="form-section">
+                    <label class="form-label">Auth Token (optional)</label>
+                    <input id="mcp-auth-token" type="password" class="form-input" placeholder="Bearer token">
+                </div>
+            `;
+            document.getElementById('connect-modal-primary').textContent = 'Add MCP';
+            document.getElementById('connect-modal').classList.add('open');
+        }
+
+        function closeConnectModal() {
+            document.getElementById('connect-modal').classList.remove('open');
+            state.pendingConnection = null;
+            state.pendingConnectionMode = 'external';
+            document.getElementById('connect-modal-primary').textContent = 'Connect';
+        }
+
+        function connectService() {
+            if (state.pendingConnectionMode === 'mcp') {
+                const nameInput = document.getElementById('mcp-name');
+                const urlInput = document.getElementById('mcp-server-url');
+                const transportInput = document.getElementById('mcp-transport');
+                const tokenInput = document.getElementById('mcp-auth-token');
+
+                const name = (nameInput?.value || '').trim() || 'Custom MCP';
+                const serverUrl = (urlInput?.value || '').trim() || 'https://mcp.local/sse';
+                const transport = (transportInput?.value || 'SSE').trim();
+                const hasToken = Boolean((tokenInput?.value || '').trim());
+
+                let id = name.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || `mcp-${Date.now()}`;
+                if (state.connections.mcp.some(c => c.id === id)) id = `${id}-${Date.now().toString().slice(-4)}`;
+
+                state.connections.mcp.push({
+                    id,
+                    name,
+                    icon: '🧩',
+                    description: hasToken ? 'Custom MCP server (token auth)' : 'Custom MCP server',
+                    serverUrl,
+                    transport,
+                    connected: true
+                });
+                closeConnectModal();
+                renderConnectionsPage();
+                return;
+            }
+
+            const service = state.connections.external.find(c => c.id === state.pendingConnection);
+            if (!service) return;
+            service.connected = true;
+            closeConnectModal();
+            renderConnectionsPage();
+        }
+    </script>
+</body>
+</html>
